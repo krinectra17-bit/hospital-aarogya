@@ -1,10 +1,15 @@
 import { useMemo, useState } from 'react';
-import { CalendarPlus, Clock, UserRound } from 'lucide-react';
+import { BadgeCheck, CalendarPlus, Clock, UserRound } from 'lucide-react';
 import { DEPARTMENTS, DOCTORS } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
 
 export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
   const [filterDept, setFilterDept] = useState('all');
+
+  const specialistDepartments = useMemo(() => {
+    const representedIds = new Set(DOCTORS.map((doc) => doc.departmentId));
+    return DEPARTMENTS.filter((dept) => representedIds.has(dept.id));
+  }, []);
 
   const filteredDoctors = useMemo(() => {
     if (filterDept === 'all') return DOCTORS;
@@ -19,9 +24,9 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="doctors-heading">Featured specialists and clinical leads</h2>
+          <h2 id="doctors-heading">Doctor directory and clinical leads</h2>
           <p className="lead">
-            Illustrative specialist profiles created solely for website demonstration. Filter by department or open any clinician’s full schedule and focus areas.
+            Illustrative specialist profiles created solely for website demonstration. Filter by department or open any clinician’s full schedule, focus areas, and sample registration placeholder.
           </p>
         </div>
 
@@ -34,7 +39,7 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
           >
             All departments
           </button>
-          {DEPARTMENTS.map((dept) => (
+          {specialistDepartments.map((dept) => (
             <button
               key={dept.id}
               type="button"
@@ -68,9 +73,14 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
                   <p className="doctor-profile__qual">{doctor.qualification}</p>
                   <p className="doctor-profile__role">{doctor.role}</p>
 
+                  <p className="doctor-profile__reg">
+                    <BadgeCheck size={15} strokeWidth={1.8} aria-hidden="true" />
+                    <span>Sample Reg. No.: {doctor.sampleRegNumber}</span>
+                  </p>
+
                   <p className="doctor-profile__opd">
                     <Clock size={15} strokeWidth={1.8} aria-hidden="true" />
-                    <span>{doctor.opdSchedule}</span>
+                    <span>OPD: {doctor.opdSchedule}</span>
                   </p>
 
                   <div className="doctor-profile__actions">

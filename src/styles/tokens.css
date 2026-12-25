@@ -93,8 +93,8 @@
   --color-whatsapp-hover: oklch(34% 0.105 154);
 
   /* Typography */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-body: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+  --font-body: "Albert Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --display-weight: 500;
   --tracking-display: -0.025em;

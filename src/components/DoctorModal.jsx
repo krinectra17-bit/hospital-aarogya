@@ -118,6 +118,10 @@ export default function DoctorModal({ doctorId, onClose, onBookDoctor }) {
                 <dt>Sample consultation tariff</dt>
                 <dd className="num">{doctor.sampleFee} (Illustrative demo rate)</dd>
               </div>
+              <div>
+                <dt>Sample registration number</dt>
+                <dd>{doctor.sampleRegNumber}</dd>
+              </div>
             </dl>
 
             <div className="doctor-dialog__actions">

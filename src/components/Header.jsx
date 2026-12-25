@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { HOSPITAL_INFO, NAV_LINKS } from '../data/hospitalData';
 
-export default function Header({ onJumpToBooking }) {
+export default function Header({
+  activePage,
+  onNavigate,
+  onJumpToBooking,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 72.01rem)');
+    const mq = window.matchMedia('(min-width: 78rem)');
     const handleViewportChange = (event) => {
       if (event.matches) setMenuOpen(false);
     };
@@ -25,8 +29,10 @@ export default function Header({ onJumpToBooking }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
 
-  const handleLinkClick = () => {
+  const handleNavClick = (event, item) => {
+    event.preventDefault();
     setMenuOpen(false);
+    onNavigate(item);
   };
 
   const handleBookClick = (event) => {
@@ -42,6 +48,9 @@ export default function Header({ onJumpToBooking }) {
           className="brand-mark"
           href="#top"
           aria-label="Aarogya Multispeciality Hospital home"
+          onClick={(event) =>
+            handleNavClick(event, { route: '/', href: '#top' })
+          }
         >
           <span className="brand-mark__emblem" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -62,13 +71,22 @@ export default function Header({ onJumpToBooking }) {
 
         <nav className="primary-nav" aria-label="Primary navigation">
           <ul className="primary-nav__list">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <a className="primary-nav__link" href={item.href}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isRateActive =
+                activePage === 'rate-list' && item.route === '/rate-list';
+              return (
+                <li key={item.label}>
+                  <a
+                    className={`primary-nav__link${isRateActive ? ' is-current' : ''}`}
+                    href={item.route === '/rate-list' ? '/rate-list' : item.href}
+                    aria-current={isRateActive ? 'page' : undefined}
+                    onClick={(event) => handleNavClick(event, item)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -115,17 +133,22 @@ export default function Header({ onJumpToBooking }) {
         <div className="container mobile-drawer__inner">
           <nav aria-label="Mobile navigation">
             <ul className="mobile-drawer__list">
-              {NAV_LINKS.map((item) => (
-                <li key={item.href}>
-                  <a
-                    className="mobile-drawer__link"
-                    href={item.href}
-                    onClick={handleLinkClick}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const isRateActive =
+                  activePage === 'rate-list' && item.route === '/rate-list';
+                return (
+                  <li key={item.label}>
+                    <a
+                      className={`mobile-drawer__link${isRateActive ? ' is-current' : ''}`}
+                      href={item.route === '/rate-list' ? '/rate-list' : item.href}
+                      aria-current={isRateActive ? 'page' : undefined}
+                      onClick={(event) => handleNavClick(event, item)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

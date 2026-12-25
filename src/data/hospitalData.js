@@ -12,6 +12,8 @@ export const HOSPITAL_INFO = {
   phones: {
     emergencyDisplay: '+91 8000 108 911',
     emergencyHref: 'tel:+918000108911',
+    ambulanceDisplay: '+91 8000 102 911',
+    ambulanceHref: 'tel:+918000102911',
     appointmentsDisplay: '+91 8000 240 500',
     appointmentsHref: 'tel:+918000240500',
     whatsappNumber: '919000012345',
@@ -20,13 +22,39 @@ export const HOSPITAL_INFO = {
   email: 'appointments@aarogya-demo.example',
 };
 
+export const EMERGENCY_INFO = {
+  stripTitle: '24×7 Emergency & Trauma Desk (Demo)',
+  stripSummary: 'Direct ambulance bay, cardiac & stroke triage, and 24-hour ICU cover.',
+  disclaimer:
+    'Fictional demonstration contact. In an actual medical emergency, dial 112 / 108 or your local public emergency number.',
+  protocols: [
+    {
+      title: 'Gate A Trauma & Cardiac Triage',
+      detail: 'Ground-floor step-free resuscitation bays with immediate physician assessment and bedside ECG.',
+    },
+    {
+      title: '24-Hour Cath Lab & Stroke Pathway',
+      detail: 'Round-the-clock interventional standby and rapid 128-slice CT neuroimaging access.',
+    },
+    {
+      title: 'Ambulance & Critical Transfer (Demo)',
+      detail: `Illustrative dispatch coordination via ${HOSPITAL_INFO.phones.ambulanceDisplay} for cardiac and trauma transfers.`,
+    },
+    {
+      title: 'Emergency Diagnostics & Blood Access',
+      detail: '24/7 central biochemistry lab, blood component availability, and critical care pharmacy.',
+    },
+  ],
+};
+
 export const NAV_LINKS = [
-  { label: 'Home', href: '#top' },
-  { label: 'About', href: '#about' },
-  { label: 'Departments', href: '#departments' },
-  { label: 'Doctors', href: '#doctors' },
-  { label: 'Patient Information', href: '#patient-info' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '#top', route: '/' },
+  { label: 'About', href: '#about', route: '/' },
+  { label: 'Departments', href: '#departments', route: '/' },
+  { label: 'Doctors', href: '#doctors', route: '/' },
+  { label: 'Rate List', href: '#rate-list', route: '/rate-list' },
+  { label: 'Patient Information', href: '#patient-info', route: '/' },
+  { label: 'Contact', href: '#contact', route: '/' },
 ];
 
 export const OVERVIEW_STATS = [
@@ -36,9 +64,9 @@ export const OVERVIEW_STATS = [
     label: 'Illustrative inpatient and intensive care capacity',
   },
   {
-    value: '14',
-    unit: 'Specialities',
-    label: 'Coordinated medical and surgical departments',
+    value: '8',
+    unit: 'Core Wings',
+    label: 'Dedicated clinical departments with published OPD schedules',
   },
   {
     value: '8',
@@ -57,6 +85,8 @@ export const DEPARTMENTS = [
     id: 'cardiology',
     name: 'Cardiology & Heart Care',
     wing: 'East Clinical Block, Level 2',
+    opdDays: 'Mon to Sat',
+    opdHours: '09:30 to 13:30 | 16:00 to 19:00',
     summary:
       'Preventive cardiac assessment, coronary angiography, structural heart interventions, and post-operative rehabilitation under one clinical team.',
     conditions: [
@@ -79,6 +109,8 @@ export const DEPARTMENTS = [
     id: 'neurology',
     name: 'Neurology & Neurosurgery',
     wing: 'North Tower, Level 4',
+    opdDays: 'Mon to Sat',
+    opdHours: '10:00 to 14:00 | 16:30 to 19:00',
     summary:
       'Dedicated acute stroke triage, epilepsy monitoring, movement disorder clinics, and microsurgical cranial and spinal care.',
     conditions: [
@@ -101,6 +133,8 @@ export const DEPARTMENTS = [
     id: 'orthopaedics',
     name: 'Orthopaedics & Joint Care',
     wing: 'South Pavilion, Level 1',
+    opdDays: 'Mon to Sat',
+    opdHours: '09:30 to 13:00 | 14:30 to 18:30',
     summary:
       'Joint preservation, computer-navigated arthroplasty, sports ligament reconstruction, and inpatient physiotherapy.',
     conditions: [
@@ -123,6 +157,8 @@ export const DEPARTMENTS = [
     id: 'oncology',
     name: 'Oncology & Cancer Care',
     wing: 'West Clinical Wing, Level 3',
+    opdDays: 'Tue, Wed, Fri, Sat',
+    opdHours: '11:00 to 16:00',
     summary:
       'Multidisciplinary tumour board planning combining medical oncology, targeted systemic therapy, and organ-preserving surgical oncology.',
     conditions: [
@@ -145,6 +181,8 @@ export const DEPARTMENTS = [
     id: 'paediatrics',
     name: 'Paediatrics & Neonatology',
     wing: 'Family Pavilion, Level 2',
+    opdDays: 'Mon to Sat',
+    opdHours: '09:00 to 13:00 | 17:00 to 19:30',
     summary:
       'Newborn intensive support, childhood immunisation schedules, paediatric respiratory clinics, and developmental follow-up.',
     conditions: [
@@ -167,6 +205,8 @@ export const DEPARTMENTS = [
     id: 'emergency',
     name: 'Critical Care & Emergency',
     wing: 'Ground Floor, Direct Ambulance Bay',
+    opdDays: 'Open All Days',
+    opdHours: '24 Hours Continuous Emergency Triage',
     summary:
       'Immediate triage for cardiac, neurological, trauma, and acute medical emergencies backed by round-the-clock intensivist cover.',
     conditions: [
@@ -185,6 +225,56 @@ export const DEPARTMENTS = [
     imageAlt:
       'Rapid intervention procedure room connected directly to emergency critical care support',
   },
+  {
+    id: 'gynaecology',
+    name: 'Gynaecology & Obstetrics',
+    wing: 'Family Pavilion, Level 3',
+    opdDays: 'Mon to Sat',
+    opdHours: '09:30 to 13:30 | 16:00 to 18:30',
+    summary:
+      'Antenatal care, preventive women’s health screening, ultrasound assessment, and minimally invasive gynaecological care.',
+    conditions: [
+      'Antenatal check-ups and high-risk pregnancy monitoring',
+      'Menstrual, PCOS, and hormonal wellness evaluations',
+      'Preventive cervical screening and ultrasound review',
+      'Menopause management and reproductive health guidance',
+    ],
+    diagnostics: [
+      'Dedicated Obstetric & Pelvic Ultrasound Bay',
+      'Colposcopy and Preventive Screening Clinic',
+      'Family Birth & Postnatal Observation Wing (Illustrative)',
+    ],
+    leadDoctorId: 'dr-subramanian',
+    availabilityNote: 'Rotational Senior Gynaecologist OPD Panel (Illustrative Demo)',
+    imageKey: 'icu',
+    imageAlt:
+      'Serene sunlit family inpatient care and monitoring wing for women and newborn services',
+  },
+  {
+    id: 'dermatology',
+    name: 'Dermatology & Dental Clinics',
+    wing: 'East Clinical Block, Level 1',
+    opdDays: 'Mon to Sat',
+    opdHours: '10:00 to 14:00 | 15:30 to 19:00',
+    summary:
+      'Outpatient clinical dermatology, acne and skin procedures, alongside preventive dental hygiene, scaling, and restorative care.',
+    conditions: [
+      'Clinical eczema, dermatitis, and chronic skin conditions',
+      'Acne evaluation, scar management, and minor skin procedures',
+      'Routine dental consultation, scaling, and periodontal care',
+      'Tooth extractions and outpatient dental radiology',
+    ],
+    diagnostics: [
+      'Dermoscopy & Outpatient Minor Skin Procedure Suite',
+      'Digital Dental Chair & Intraoral Radiography Bay',
+      'Sterilised Instrument Autoclave Support Wing',
+    ],
+    leadDoctorId: 'dr-rao',
+    availabilityNote: 'Rotational Dermatology & Dental Specialist OPD Panel (Illustrative Demo)',
+    imageKey: 'diagnostics',
+    imageAlt:
+      'Bright sterile diagnostic and outpatient clinic wing built to international hygiene standards',
+  },
 ];
 
 export const DOCTORS = [
@@ -192,6 +282,7 @@ export const DOCTORS = [
     id: 'dr-deshmukh',
     name: 'Dr. Ananya Deshmukh',
     qualification: 'MBBS, MD, DM (Cardiology) (Illustrative Demo)',
+    sampleRegNumber: 'SAMPLE-REG-DEMO-101 (Illustrative Placeholder)',
     departmentId: 'cardiology',
     departmentName: 'Cardiology & Heart Care',
     role: 'Senior Consultant, Interventional Cardiology',
@@ -212,6 +303,7 @@ export const DOCTORS = [
     id: 'dr-nair',
     name: 'Dr. Vikramaditya Nair',
     qualification: 'MBBS, MS, MCh (Neurosurgery) (Illustrative Demo)',
+    sampleRegNumber: 'SAMPLE-REG-DEMO-102 (Illustrative Placeholder)',
     departmentId: 'neurology',
     departmentName: 'Neurology & Neurosurgery',
     role: 'Chief Consultant, Brain & Spine Surgery',
@@ -232,6 +324,7 @@ export const DOCTORS = [
     id: 'dr-subramanian',
     name: 'Dr. Meera Subramanian',
     qualification: 'MBBS, MD (Paediatrics), Fellowship Neonatology (Illustrative Demo)',
+    sampleRegNumber: 'SAMPLE-REG-DEMO-103 (Illustrative Placeholder)',
     departmentId: 'paediatrics',
     departmentName: 'Paediatrics & Neonatology',
     role: 'Head of Paediatrics & Neonatal Intensive Care',
@@ -252,6 +345,7 @@ export const DOCTORS = [
     id: 'dr-malhotra',
     name: 'Dr. Arjun Malhotra',
     qualification: 'MBBS, MS (Orthopaedics) (Illustrative Demo)',
+    sampleRegNumber: 'SAMPLE-REG-DEMO-104 (Illustrative Placeholder)',
     departmentId: 'orthopaedics',
     departmentName: 'Orthopaedics & Joint Care',
     role: 'Senior Consultant, Joint Replacement & Sports Injury',
@@ -272,6 +366,7 @@ export const DOCTORS = [
     id: 'dr-rao',
     name: 'Dr. Kavita Rao',
     qualification: 'MBBS, MD, DM (Medical Oncology) (Illustrative Demo)',
+    sampleRegNumber: 'SAMPLE-REG-DEMO-105 (Illustrative Placeholder)',
     departmentId: 'oncology',
     departmentName: 'Oncology & Cancer Care',
     role: 'Lead Consultant, Medical Oncology',
@@ -292,11 +387,12 @@ export const DOCTORS = [
     id: 'dr-kulkarni',
     name: 'Dr. Rohan Kulkarni',
     qualification: 'MBBS, MD (Emergency Medicine), IDCCM (Illustrative Demo)',
+    sampleRegNumber: 'SAMPLE-REG-DEMO-106 (Illustrative Placeholder)',
     departmentId: 'emergency',
     departmentName: 'Critical Care & Emergency',
     role: 'Clinical Director, Trauma & Critical Care',
     experience: '13 years illustrative clinical focus',
-    opdSchedule: 'Daily Rotational ICU & Emergency Triage Cover',
+    opdSchedule: 'Daily Rotational ICU & Emergency Triage Cover (24×7)',
     languages: 'English, Marathi, Hindi, Kannada',
     sampleFee: '₹1,000',
     focusAreas: [
@@ -307,6 +403,89 @@ export const DOCTORS = [
     bio: 'Illustrative demo profile representing a critical care specialist overseeing 24-hour emergency triage, ICU ventilator care, and rapid multidisciplinary escalation.',
     imageKey: 'doctor6',
     imageAlt: 'Illustrative portrait of Dr. Rohan Kulkarni in deep teal clinical attire and white coat',
+  },
+];
+
+export const OPD_SCHEDULES = [
+  {
+    departmentId: 'cardiology',
+    department: 'Cardiology & Heart Care',
+    days: 'Mon to Sat',
+    morning: '09:30 to 13:30',
+    evening: '16:00 to 19:00',
+    wing: 'East Clinical Block, Level 2',
+    availability: 'Dr. Ananya Deshmukh (Mon, Wed, Fri) & Cardiology Team',
+    category: 'weekday',
+  },
+  {
+    departmentId: 'neurology',
+    department: 'Neurology & Neurosurgery',
+    days: 'Mon to Sat',
+    morning: '10:00 to 14:00',
+    evening: '16:30 to 19:00',
+    wing: 'North Tower, Level 4',
+    availability: 'Dr. Vikramaditya Nair (Tue, Thu, Sat) & Neuro Clinic',
+    category: 'weekday',
+  },
+  {
+    departmentId: 'orthopaedics',
+    department: 'Orthopaedics & Joint Care',
+    days: 'Mon to Sat',
+    morning: '09:30 to 13:00',
+    evening: '14:30 to 18:30',
+    wing: 'South Pavilion, Level 1',
+    availability: 'Dr. Arjun Malhotra (Mon, Tue, Thu, Sat)',
+    category: 'weekday',
+  },
+  {
+    departmentId: 'oncology',
+    department: 'Oncology & Cancer Care',
+    days: 'Tue, Wed, Fri, Sat',
+    morning: '11:00 to 16:00',
+    evening: 'Daycare Bay till 18:00',
+    wing: 'West Clinical Wing, Level 3',
+    availability: 'Dr. Kavita Rao (Tue, Wed, Fri) & Oncology Board',
+    category: 'saturday',
+  },
+  {
+    departmentId: 'paediatrics',
+    department: 'Paediatrics & Neonatology',
+    days: 'Mon to Sat',
+    morning: '09:00 to 13:00',
+    evening: '17:00 to 19:30',
+    wing: 'Family Pavilion, Level 2',
+    availability: 'Dr. Meera Subramanian (Mon to Sat) & Vaccination Desk',
+    category: 'saturday',
+  },
+  {
+    departmentId: 'gynaecology',
+    department: 'Gynaecology & Obstetrics',
+    days: 'Mon to Sat',
+    morning: '09:30 to 13:30',
+    evening: '16:00 to 18:30',
+    wing: 'Family Pavilion, Level 3',
+    availability: 'Rotational Senior Obstetric & Gynaec Specialist Panel (Demo)',
+    category: 'weekday',
+  },
+  {
+    departmentId: 'dermatology',
+    department: 'Dermatology & Dental Clinics',
+    days: 'Mon to Sat',
+    morning: '10:00 to 14:00',
+    evening: '15:30 to 19:00',
+    wing: 'East Clinical Block, Level 1',
+    availability: 'Rotational Skin & Dental OPD Consultants (Demo)',
+    category: 'saturday',
+  },
+  {
+    departmentId: 'emergency',
+    department: 'Critical Care & Emergency',
+    days: 'All 7 Days',
+    morning: 'Open 24 Hours',
+    evening: '24×7 Acute Triage & ICU',
+    wing: 'Ground Floor, Gate A',
+    availability: 'Dr. Rohan Kulkarni & 24×7 Emergency Duty Physicians',
+    category: 'emergency',
   },
 ];
 
@@ -373,14 +552,14 @@ export const PRICING_CATEGORIES = [
     label: 'Outpatient Consultations',
     rows: [
       {
-        service: 'General Medicine & Family Outpatient Visit',
+        service: 'General Physician Consultation',
         department: 'Internal Medicine',
-        includes: 'Clinical assessment and follow-up review within 7 days',
-        charge: '₹700',
+        includes: 'Clinical assessment and prescription documentation',
+        charge: '₹600',
       },
       {
         service: 'Specialist Consultant OPD Visit',
-        department: 'Paediatrics, Orthopaedics, OB-GYN',
+        department: 'Paediatrics, Orthopaedics, Gynaecology',
         includes: 'Specialist examination and care plan documentation',
         charge: '₹950',
       },
@@ -391,10 +570,10 @@ export const PRICING_CATEGORIES = [
         charge: '₹1,200 to ₹1,400',
       },
       {
-        service: 'Emergency Triage & Acute Stabilisation',
-        department: 'Emergency Medicine (24/7)',
-        includes: 'Initial triage vitals, physician evaluation, and acute bay care',
-        charge: '₹1,100',
+        service: 'Follow-up Consultation',
+        department: 'All Outpatient Clinics',
+        includes: 'Scheduled review within 7 days of initial OPD visit',
+        charge: '₹400',
       },
     ],
   },

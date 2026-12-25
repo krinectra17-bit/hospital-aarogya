@@ -1,12 +1,16 @@
 import { DEPARTMENTS, HOSPITAL_INFO } from '../data/hospitalData';
 import { buildWhatsAppGeneralUrl } from '../utils/booking';
 
-export default function Footer({ onSelectDepartment }) {
+export default function Footer({ onSelectDepartment, onNavigate }) {
   const handleDeptJump = (event, deptId) => {
     event.preventDefault();
     onSelectDepartment(deptId);
-    const target = document.getElementById('departments');
-    target?.scrollIntoView({ behavior: 'smooth' });
+    onNavigate({ route: '/', href: '#departments' });
+  };
+
+  const handleLink = (event, item) => {
+    event.preventDefault();
+    onNavigate(item);
   };
 
   return (
@@ -14,7 +18,11 @@ export default function Footer({ onSelectDepartment }) {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <a className="brand-mark brand-mark--inverse" href="#top">
+            <a
+              className="brand-mark brand-mark--inverse"
+              href="#top"
+              onClick={(event) => handleLink(event, { route: '/', href: '#top' })}
+            >
               <span className="brand-mark__emblem" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                   <rect width="28" height="28" rx="4" fill="currentColor" />
@@ -33,7 +41,7 @@ export default function Footer({ onSelectDepartment }) {
             </a>
 
             <p className="site-footer__summary">
-              Fictional multispeciality hospital demonstration website. All clinical profiles, qualifications, sample charges, telephone numbers, and campus details are illustrative placeholders created for showcase use.
+              Fictional multispeciality hospital demonstration website. All clinical profiles, qualifications, sample registration placeholders, sample charges, telephone numbers, and campus details are illustrative placeholders created for showcase use.
             </p>
           </div>
 
@@ -55,14 +63,56 @@ export default function Footer({ onSelectDepartment }) {
             </div>
 
             <div className="footer-col">
-              <h3>Patient guide</h3>
+              <h3>Patient guide &amp; tariffs</h3>
               <ul>
-                <li><a href="#appointment">Book an appointment</a></li>
-                <li><a href="#doctors">Featured specialists</a></li>
-                <li><a href="#treatments">Treatments &amp; capabilities</a></li>
-                <li><a href="#pricing">Sample tariffs</a></li>
-                <li><a href="#patient-info">Rights &amp; responsibilities</a></li>
-                <li><a href="#facilities">Hospital infrastructure</a></li>
+                <li>
+                  <a
+                    href="/rate-list"
+                    onClick={(event) => handleLink(event, { route: '/rate-list', href: '#rate-list' })}
+                  >
+                    Multilingual Rate List (EN / MR / HI)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#opd-timings"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#opd-timings' })}
+                  >
+                    Department OPD Timings
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#appointment"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#appointment' })}
+                  >
+                    Book an appointment
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#doctors"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#doctors' })}
+                  >
+                    Doctor directory
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#hospital-registration"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#hospital-registration' })}
+                  >
+                    Registration placeholder
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#transparent-billing"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#transparent-billing' })}
+                  >
+                    Transparent billing &amp; FAQs
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -71,7 +121,7 @@ export default function Footer({ onSelectDepartment }) {
               <ul>
                 <li>
                   <a href={HOSPITAL_INFO.phones.emergencyHref} className="num">
-                    Emergency: {HOSPITAL_INFO.phones.emergencyDisplay}
+                    24×7 Emergency: {HOSPITAL_INFO.phones.emergencyDisplay}
                   </a>
                 </li>
                 <li>
@@ -94,7 +144,12 @@ export default function Footer({ onSelectDepartment }) {
                   </a>
                 </li>
                 <li>
-                  <a href="#testimonials">Illustrative Demo Notes</a>
+                  <a
+                    href="#testimonials"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#testimonials' })}
+                  >
+                    Illustrative Demo Notes
+                  </a>
                 </li>
               </ul>
             </div>
@@ -106,7 +161,7 @@ export default function Footer({ onSelectDepartment }) {
             Aarogya Multispeciality Hospital (Fictional Demonstration Brand). Not a real clinical facility or emergency medical service. In a medical emergency, contact local public emergency services.
           </p>
           <p className="site-footer__legal">
-            Demo disclaimer: illustrative tariffs, profiles, and patient statements do not represent verified hospital credentials or medical advice.
+            Legal disclaimer: illustrative tariffs, registration placeholders, doctor profiles, and patient statements do not claim regulatory compliance or represent official documents.
           </p>
         </div>
       </div>

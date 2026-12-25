@@ -1,4 +1,4 @@
-import { ArrowUpRight, Building2, CalendarPlus, Phone, Stethoscope } from 'lucide-react';
+import { ArrowUpRight, Building2, CalendarPlus, Clock, Phone, Stethoscope } from 'lucide-react';
 import { DEPARTMENTS, DOCTORS, HOSPITAL_INFO } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
 
@@ -12,6 +12,7 @@ export default function DepartmentsSection({
     DEPARTMENTS.find((dept) => dept.id === activeDepartmentId) || DEPARTMENTS[0];
   const deptImage = HOSPITAL_IMAGES[activeDept.imageKey] || HOSPITAL_IMAGES.cardiology;
   const leadDoctor = DOCTORS.find((doc) => doc.id === activeDept.leadDoctorId);
+  const bookingDoctorId = activeDept.availabilityNote ? '' : (leadDoctor?.id || '');
 
   const handleTabKeyDown = (event, index) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
@@ -33,9 +34,9 @@ export default function DepartmentsSection({
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="departments-heading">Medical departments and specialist clinics</h2>
+          <h2 id="departments-heading">Eight medical departments and specialist clinics</h2>
           <p className="lead">
-            Navigate between six core clinical wings to review conditions managed, diagnostic facilities, and direct outpatient scheduling.
+            Navigate between all eight clinical wings to review conditions managed, OPD timings, diagnostic facilities, and direct outpatient scheduling.
           </p>
         </div>
 
@@ -68,19 +69,25 @@ export default function DepartmentsSection({
               })}
             </div>
 
-            {leadDoctor && (
-              <div className="dept-desk-note">
-                <h3>Department OPD desk</h3>
-                <p className="dept-desk-note__lead">
-                  Lead: <strong>{leadDoctor.name}</strong>
-                </p>
-                <p className="dept-desk-note__hours">{leadDoctor.opdSchedule}</p>
-                <a className="inline-tel num" href={HOSPITAL_INFO.phones.appointmentsHref}>
-                  <Phone size={15} strokeWidth={2} aria-hidden="true" />
-                  <span>{HOSPITAL_INFO.phones.appointmentsDisplay}</span>
-                </a>
-              </div>
-            )}
+            <div className="dept-desk-note">
+              <h3>Department OPD desk</h3>
+              <p className="dept-desk-note__lead">
+                {activeDept.availabilityNote ? (
+                  <span>{activeDept.availabilityNote}</span>
+                ) : (
+                  <>
+                    Lead: <strong>{leadDoctor?.name}</strong>
+                  </>
+                )}
+              </p>
+              <p className="dept-desk-note__hours">
+                {activeDept.opdDays} | {activeDept.opdHours}
+              </p>
+              <a className="inline-tel num" href={HOSPITAL_INFO.phones.appointmentsHref}>
+                <Phone size={15} strokeWidth={2} aria-hidden="true" />
+                <span>{HOSPITAL_INFO.phones.appointmentsDisplay}</span>
+              </a>
+            </div>
           </div>
 
           <article
@@ -131,7 +138,7 @@ export default function DepartmentsSection({
               </div>
 
               <div className="dept-panel__footer">
-                {leadDoctor && (
+                {leadDoctor && !activeDept.availabilityNote && (
                   <button
                     type="button"
                     className="btn btn--quiet"
@@ -146,7 +153,7 @@ export default function DepartmentsSection({
                 <button
                   type="button"
                   className="btn"
-                  onClick={() => onBookDepartment(activeDept.id, leadDoctor?.id || '')}
+                  onClick={() => onBookDepartment(activeDept.id, bookingDoctorId)}
                 >
                   <CalendarPlus size={17} strokeWidth={2} aria-hidden="true" />
                   <span>Book in {activeDept.name.split('&')[0].trim()}</span>
@@ -154,6 +161,53 @@ export default function DepartmentsSection({
               </div>
             </div>
           </article>
+        </div>
+
+        <div className="dept-all-directory" aria-label="All eight clinical department sections">
+          <div className="dept-all-directory__head">
+            <h3>All 8 clinical departments at a glance</h3>
+            <p>Select any department section below to inspect facilities in the explorer or schedule an appointment.</p>
+          </div>
+
+          <div className="dept-all-grid">
+            {DEPARTMENTS.map((dept) => (
+              <section
+                key={dept.id}
+                id={`dept-${dept.id}`}
+                className="dept-card"
+                aria-labelledby={`dept-card-title-${dept.id}`}
+              >
+                <p className="dept-card__wing">{dept.wing}</p>
+                <h4 id={`dept-card-title-${dept.id}`}>{dept.name}</h4>
+                <p className="dept-card__summary">{dept.summary}</p>
+                <p className="dept-card__opd num">
+                  <Clock size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{dept.opdDays}: {dept.opdHours}</span>
+                </p>
+                <div className="dept-card__actions">
+                  <button
+                    type="button"
+                    className="table-action-link"
+                    onClick={() => onSelectDepartment(dept.id)}
+                  >
+                    View details
+                  </button>
+                  <button
+                    type="button"
+                    className="table-action-link"
+                    onClick={() =>
+                      onBookDepartment(
+                        dept.id,
+                        dept.availabilityNote ? '' : (dept.leadDoctorId || '')
+                      )
+                    }
+                  >
+                    Book OPD
+                  </button>
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
       </div>
     </section>

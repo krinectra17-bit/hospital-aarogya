@@ -78,30 +78,38 @@ export default function AppointmentSection({
 
   const handleFieldChange = (field, value) => {
     setSubmittedRecord(null);
-    setFormValues((prev) => {
-      const next = { ...prev, [field]: value };
-      if (field === 'departmentId') {
-        onDepartmentSelect?.(value);
-        const stillMatches = DOCTORS.some(
-          (doc) => doc.id === prev.doctorId && doc.departmentId === value
-        );
-        if (!stillMatches) {
-          next.doctorId = '';
-          onDoctorSelect?.('');
-        }
+
+    if (field === 'departmentId') {
+      onDepartmentSelect?.(value);
+      const stillMatches = DOCTORS.some(
+        (doc) => doc.id === formValues.doctorId && doc.departmentId === value
+      );
+      if (!stillMatches) {
+        onDoctorSelect?.('');
       }
-      if (field === 'doctorId') {
-        onDoctorSelect?.(value);
-        if (value) {
-          const docObj = DOCTORS.find((d) => d.id === value);
-          if (docObj && docObj.departmentId !== prev.departmentId) {
-            next.departmentId = docObj.departmentId;
-            onDepartmentSelect?.(docObj.departmentId);
-          }
-        }
+      setFormValues((prev) => ({
+        ...prev,
+        departmentId: value,
+        doctorId: stillMatches ? prev.doctorId : '',
+      }));
+    } else if (field === 'doctorId') {
+      onDoctorSelect?.(value);
+      const docObj = value ? DOCTORS.find((d) => d.id === value) : null;
+      const switchedDept = docObj && docObj.departmentId !== formValues.departmentId;
+      if (switchedDept) {
+        onDepartmentSelect?.(docObj.departmentId);
       }
-      return next;
-    });
+      setFormValues((prev) => ({
+        ...prev,
+        doctorId: value,
+        departmentId: switchedDept ? docObj.departmentId : prev.departmentId,
+      }));
+    } else {
+      setFormValues((prev) => ({
+        ...prev,
+        [field]: value,
+      }));
+    }
 
     if (touched[field]) {
       setErrors((prev) => ({
