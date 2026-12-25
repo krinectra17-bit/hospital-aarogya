@@ -3,7 +3,7 @@ import { CalendarPlus, Clock } from 'lucide-react';
 import { OPD_SCHEDULES } from '../data/hospitalData';
 
 const SCHEDULE_FILTERS = [
-  { id: 'all', label: 'All 8 departments' },
+  { id: 'all', label: 'All OPD schedules' },
   { id: 'weekday', label: 'Mon to Sat general' },
   { id: 'saturday', label: 'Extended afternoon & Sat' },
   { id: 'emergency', label: '24×7 Emergency' },
