@@ -9,9 +9,10 @@ export default function EmergencyStrip() {
     <div className="emergency-bar" role="region" aria-label="24 by 7 emergency desk">
       <div className="container emergency-bar__inner">
         <div className="emergency-bar__info">
-          <ShieldAlert size={18} strokeWidth={2} aria-hidden="true" />
+          <ShieldAlert size={17} strokeWidth={2} aria-hidden="true" />
           <p className="emergency-bar__text">
-            <strong>{EMERGENCY_INFO.stripTitle}:</strong> {EMERGENCY_INFO.stripSummary}
+            <strong>{EMERGENCY_INFO.stripTitle}</strong>
+            <span className="emergency-bar__summary">: {EMERGENCY_INFO.stripSummary}</span>
           </p>
         </div>
 
@@ -25,9 +26,9 @@ export default function EmergencyStrip() {
           >
             <span>Emergency info</span>
             {detailsOpen ? (
-              <ChevronUp size={16} strokeWidth={2} aria-hidden="true" />
+              <ChevronUp size={15} strokeWidth={2} aria-hidden="true" />
             ) : (
-              <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+              <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
             )}
           </button>
 
@@ -36,8 +37,11 @@ export default function EmergencyStrip() {
             className="emergency-call-btn"
             aria-label={`Emergency call ${HOSPITAL_INFO.phones.emergencyDisplay}`}
           >
-            <PhoneCall size={15} strokeWidth={2.2} aria-hidden="true" />
-            <span className="num">Emergency Call: {HOSPITAL_INFO.phones.emergencyDisplay}</span>
+            <PhoneCall size={14} strokeWidth={2.2} aria-hidden="true" />
+            <span className="num">
+              <span className="emergency-call-btn__prefix">Emergency Call: </span>
+              {HOSPITAL_INFO.phones.emergencyDisplay}
+            </span>
           </a>
         </div>
       </div>

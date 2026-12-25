@@ -63,7 +63,7 @@ export default function PricingSection({ onJumpToBooking, onOpenRateList }) {
             className="btn btn--ice"
             onClick={onOpenRateList}
           >
-            <span>Open Multilingual Rate List (EN / मराठी / हिंदी)</span>
+            <span>Rate List (EN / मराठी / हिंदी)</span>
             <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>

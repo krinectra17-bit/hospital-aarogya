@@ -65,22 +65,26 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
             const portrait = HOSPITAL_IMAGES[doctor.imageKey];
             return (
               <article className="doctor-profile" key={doctor.id}>
-                <div className="doctor-profile__media">
-                  <img
-                    src={portrait.src}
-                    width={portrait.width}
-                    height={portrait.height}
-                    alt={doctor.imageAlt}
-                    loading="lazy"
-                  />
+                <div className="doctor-profile__top">
+                  <div className="doctor-profile__media">
+                    <img
+                      src={portrait.src}
+                      width={portrait.width}
+                      height={portrait.height}
+                      alt={doctor.imageAlt}
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div className="doctor-profile__header">
+                    <p className="doctor-profile__dept">{doctor.departmentName}</p>
+                    <h3>{doctor.name}</h3>
+                    <p className="doctor-profile__qual">{doctor.qualification}</p>
+                    <p className="doctor-profile__role">{doctor.role}</p>
+                  </div>
                 </div>
 
                 <div className="doctor-profile__body">
-                  <p className="doctor-profile__dept">{doctor.departmentName}</p>
-                  <h3>{doctor.name}</h3>
-                  <p className="doctor-profile__qual">{doctor.qualification}</p>
-                  <p className="doctor-profile__role">{doctor.role}</p>
-
                   <p className="doctor-profile__reg">
                     <BadgeCheck size={15} strokeWidth={1.8} aria-hidden="true" />
                     <span>Sample Reg. No.: {doctor.sampleRegNumber}</span>

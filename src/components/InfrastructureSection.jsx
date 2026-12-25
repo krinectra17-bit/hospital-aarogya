@@ -26,7 +26,7 @@ export default function InfrastructureSection() {
               width={leadImage.width}
               height={leadImage.height}
               alt={leadFacility.imageAlt}
-              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="infra-lead__content">
@@ -47,7 +47,7 @@ export default function InfrastructureSection() {
                     width={img.width}
                     height={img.height}
                     alt={facility.imageAlt}
-                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="infra-secondary__body">

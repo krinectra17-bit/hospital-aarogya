@@ -46,9 +46,9 @@
   --container: 1380px;
   --gutter: 16px;
   --gap-columns: 16px;
-  --section-gap-s: 40px;
-  --section-gap: 52px;
-  --section-gap-l: 64px;
+  --section-gap-s: 28px;
+  --section-gap: 36px;
+  --section-gap-l: 48px;
 
   /* Z-index layers */
   --z-base: 1;
@@ -107,7 +107,7 @@
   --rule-hair: 1px;
   --shadow-subtle: 0 1px 2px oklch(21% 0.036 196 / 0.05);
   --shadow-panel: 0 12px 32px oklch(21% 0.036 196 / 0.08);
-  --nav-height: 68px;
+  --nav-height: 58px;
 }
 
 @media (min-width: 40rem) {
