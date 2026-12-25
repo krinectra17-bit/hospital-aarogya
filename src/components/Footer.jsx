@@ -1,11 +1,10 @@
 import { DEPARTMENTS, HOSPITAL_INFO } from '../data/hospitalData';
 import { buildWhatsAppGeneralUrl } from '../utils/booking';
 
-export default function Footer({ onSelectDepartment, onNavigate }) {
+export default function Footer({ onNavigate }) {
   const handleDeptJump = (event, deptId) => {
     event.preventDefault();
-    onSelectDepartment(deptId);
-    onNavigate({ route: '/', href: '#departments' });
+    onNavigate({ route: '/', href: `#dept-${deptId}` });
   };
 
   const handleLink = (event, item) => {
@@ -52,7 +51,7 @@ export default function Footer({ onSelectDepartment, onNavigate }) {
                 {DEPARTMENTS.map((dept) => (
                   <li key={dept.id}>
                     <a
-                      href="#departments"
+                      href={`#dept-${dept.id}`}
                       onClick={(event) => handleDeptJump(event, dept.id)}
                     >
                       {dept.name}

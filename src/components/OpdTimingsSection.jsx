@@ -76,8 +76,10 @@ export default function OpdTimingsSection({ onBookDepartment }) {
                     {row.days}
                   </td>
                   <td data-label="OPD timings" className="num">
-                    <div>{row.morning}</div>
-                    <div className="opd-table__sub">{row.evening}</div>
+                    <div className="opd-table__times">
+                      <div>{row.morning}</div>
+                      <div className="opd-table__sub">{row.evening}</div>
+                    </div>
                   </td>
                   <td data-label="Campus wing">{row.wing}</td>
                   <td data-label="Doctor availability">{row.availability}</td>

@@ -159,13 +159,6 @@ export default function App() {
             <HospitalOverview />
 
             <DepartmentsSection
-              activeDepartmentId={selectedDepartmentId}
-              onSelectDepartment={(deptId) => {
-                setSelectedDepartmentId(deptId);
-                document
-                  .getElementById('departments')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
               onBookDepartment={(deptId, docId) => jumpToBooking(deptId, docId)}
               onOpenDoctor={setModalDoctorId}
             />
@@ -197,10 +190,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer
-        onSelectDepartment={setSelectedDepartmentId}
-        onNavigate={navigate}
-      />
+      <Footer onNavigate={navigate} />
 
       <DoctorModal
         doctorId={modalDoctorId}

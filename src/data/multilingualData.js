@@ -65,7 +65,7 @@ export const MULTILINGUAL_RATE_CATEGORIES = [
   {
     id: 'cat-a',
     code: 'A',
-    departmentId: 'cardiology',
+    departmentId: 'general-medicine',
     title: {
       en: 'A. Consultation',
       mr: 'A. बाह्यरुग्ण सल्लामसलत (Consultation)',
@@ -375,7 +375,7 @@ export const MULTILINGUAL_RATE_CATEGORIES = [
   {
     id: 'cat-g',
     code: 'G',
-    departmentId: 'emergency',
+    departmentId: 'general-medicine',
     title: {
       en: 'G. General Diagnostics',
       mr: 'G. सामान्य प्रयोगशाळा तपासण्या (Diagnostics)',
@@ -443,7 +443,7 @@ export const MULTILINGUAL_RATE_CATEGORIES = [
   {
     id: 'cat-h',
     code: 'H',
-    departmentId: 'dermatology',
+    departmentId: 'dentistry',
     title: {
       en: 'H. Dental',
       mr: 'H. दंत चिकित्सा विभाग (Dental)',

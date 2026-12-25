@@ -184,8 +184,23 @@
 }
 
 .mobile-drawer {
-  border-top: var(--rule-hair) solid var(--color-rule);
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  border-top: 0 solid var(--color-rule);
   background-color: var(--color-paper);
+  transition: grid-template-rows var(--dur-short) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out),
+    visibility var(--dur-short) var(--ease-out);
+}
+
+.mobile-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  border-top-width: var(--rule-hair);
+  box-shadow: var(--shadow-panel);
 }
 
 @media (min-width: 78.01rem) {
@@ -195,7 +210,21 @@
 }
 
 .mobile-drawer__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-block: 0;
+  transition: padding-block var(--dur-short) var(--ease-out);
+}
+
+.mobile-drawer.is-open .mobile-drawer__inner {
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
   padding-block: var(--space-md);
+}
+
+.nav-locked,
+.nav-locked body {
+  overflow: hidden;
 }
 
 .mobile-drawer__list {
@@ -634,132 +663,13 @@
   max-width: 28ch;
 }
 
-/* Departments Explorer */
-.dept-explorer {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: var(--gap-columns);
-  align-items: start;
-}
-
-.dept-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  min-width: 0;
-}
-
-.dept-desk-note {
-  padding: var(--space-lg);
-  background-color: var(--color-paper-2);
-  border-radius: var(--radius-card);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.dept-desk-note h3 {
-  font-size: var(--text-md);
-}
-
-.dept-desk-note__lead,
-.dept-desk-note__hours {
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.dept-desk-note .inline-tel {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  margin-top: var(--space-2xs);
-  font-size: var(--text-sm);
-}
-
-.dept-tabs {
-  display: flex;
-  flex-direction: column;
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.dept-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3xs);
-  width: 100%;
-  min-height: 60px;
-  padding: var(--space-md) var(--space-md);
-  border: 0;
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-  background-color: transparent;
-  color: var(--color-ink);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out),
-    color var(--dur-micro) var(--ease-out);
-}
-
-.dept-tab:hover {
-  background-color: var(--color-paper-2);
-}
-
-.dept-tab.is-active {
-  background-color: var(--color-accent);
-  color: var(--color-accent-ink);
-}
-
-.dept-tab__title {
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.dept-tab__wing {
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
-.dept-tab.is-active .dept-tab__wing {
-  color: var(--color-deep-muted);
-}
-
-.dept-panel {
-  background-color: var(--color-paper);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-}
-
-.dept-panel__media img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.dept-panel__body {
-  padding: var(--space-xl);
-}
-
-.dept-panel__header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
-}
-
+/* Departments Section Helpers & Details Lists */
 .dept-panel__wing {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
   font-size: var(--text-sm);
   color: var(--color-muted);
-}
-
-.dept-panel__summary {
-  color: var(--color-ink-2);
-  margin-bottom: var(--space-lg);
 }
 
 .dept-panel__lists {
@@ -790,11 +700,32 @@
   margin-top: var(--space-2xs);
 }
 
-.dept-panel__footer {
+.dept-dialog__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  outline: var(--rule-hair) solid var(--color-rule);
+  outline-offset: -1px;
+  margin-bottom: var(--space-lg);
+}
+
+.dept-dialog__header {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+.dept-dialog__header h2 {
+  font-size: var(--text-2xl);
+}
+
+.dept-dialog__summary {
+  color: var(--color-ink-2);
+  margin-bottom: var(--space-lg);
 }
 
 /* Filter Pills (Shared for Doctors & Pricing) */
@@ -1413,6 +1344,12 @@
   margin: 0;
   color: var(--color-ink-2);
   font-size: var(--text-sm);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.contact-list__row dd a {
+  overflow-wrap: anywhere;
 }
 
 .contact-tel {
@@ -1675,27 +1612,7 @@
   color: var(--color-muted);
 }
 
-/* Eight Clinical Departments Directory */
-.dept-all-directory {
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-2xl);
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.dept-all-directory__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-lg);
-}
-
-.dept-all-directory__head p {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
+/* Eight Clinical Departments Grid */
 .dept-all-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1712,26 +1629,55 @@
   scroll-margin-top: calc(var(--nav-height) + var(--space-md));
 }
 
-.dept-card h4 {
-  font-size: var(--text-md);
+.dept-card h3 {
+  font-size: var(--text-lg);
   color: var(--color-ink);
-  margin-bottom: var(--space-2xs);
+  margin-bottom: var(--space-xs);
 }
 
 .dept-card__wing {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--color-accent);
-  margin-bottom: var(--space-xs);
+  margin-bottom: var(--space-2xs);
 }
 
 .dept-card__summary {
   font-size: var(--text-sm);
   color: var(--color-ink-2);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.dept-card__services {
+  margin-bottom: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.dept-card__services h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-2xs);
+}
+
+.dept-card__services ul {
+  margin: 0;
+  padding-left: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
 }
 
 .dept-card__opd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   margin-top: auto;
   padding-top: var(--space-xs);
   margin-bottom: var(--space-sm);
@@ -1744,6 +1690,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
+}
+
+.dept-card__actions .btn,
+.dept-card__actions .table-action-link {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-xs);
 }
 
 /* OPD Schedules */
@@ -2199,7 +2154,6 @@
   }
 
   .booking-grid,
-  .dept-explorer,
   .billing-grid,
   .infra-lead,
   .contact-grid,
@@ -2242,8 +2196,7 @@
   .charter-grid,
   .infra-pair,
   .visitor-dl,
-  .faq-list,
-  .site-footer__cols {
+  .faq-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2252,8 +2205,10 @@
   .form-row-2,
   .dept-panel__lists,
   .doctor-dialog__grid,
+  .doctor-dialog__meta,
   .booking-preview__list,
-  .contact-list__row {
+  .contact-list__row,
+  .site-footer__cols {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2262,36 +2217,42 @@
   }
 
   .tariff-table tr {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
     padding-block: var(--space-md);
     border-bottom: var(--rule-hair) solid var(--color-rule);
   }
 
   .tariff-table td {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: baseline;
-    gap: var(--space-2xs) var(--space-md);
-    padding: var(--space-2xs) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3xs);
+    padding: 0;
     border-bottom: 0;
-    text-align: right;
+    text-align: left;
   }
 
   .tariff-table td::before {
     content: attr(data-label);
+    font-size: var(--text-xs);
     font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     color: var(--color-muted);
-    text-align: left;
-    margin-right: auto;
   }
 
   .tariff-table__price {
     white-space: normal;
   }
+
+  .tariff-table td .table-action-link {
+    justify-self: start;
+    margin-top: var(--space-3xs);
+  }
 }
 
-@media (max-width: 38rem) {
+@media (max-width: 40rem) {
   .stats-strip,
   .doctors-grid,
   .dept-all-grid,
@@ -2329,16 +2290,47 @@
     max-width: 100%;
   }
 
-  .btn {
+  .btn,
+  .filter-pill,
+  .table-action-link {
     white-space: normal;
     text-align: center;
     max-width: 100%;
   }
 
   .booking-panel,
-  .dept-panel__body,
+  .dept-card,
   .registration-box,
   .doctor-dialog__surface {
     padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 26rem) {
+  .site-header__inner {
+    gap: var(--space-sm);
+  }
+
+  .brand-mark {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-mark__name {
+    font-size: var(--text-md);
+  }
+
+  .brand-mark__sub {
+    font-size: 0.72rem;
+  }
+
+  .lang-tabs {
+    width: 100%;
+  }
+
+  .lang-tab {
+    flex: 1 1 auto;
+    padding: var(--space-xs) var(--space-sm);
+    text-align: center;
   }
 }

@@ -1,14 +1,22 @@
 import { useMemo, useState } from 'react';
 import { BadgeCheck, CalendarPlus, Clock, UserRound } from 'lucide-react';
-import { DEPARTMENTS, DOCTORS } from '../data/hospitalData';
+import { DOCTORS } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
 
 export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
   const [filterDept, setFilterDept] = useState('all');
 
   const specialistDepartments = useMemo(() => {
-    const representedIds = new Set(DOCTORS.map((doc) => doc.departmentId));
-    return DEPARTMENTS.filter((dept) => representedIds.has(dept.id));
+    const seen = new Map();
+    for (const doc of DOCTORS) {
+      if (!seen.has(doc.departmentId)) {
+        seen.set(doc.departmentId, {
+          id: doc.departmentId,
+          label: doc.departmentName.split('&')[0].trim(),
+        });
+      }
+    }
+    return [...seen.values()];
   }, []);
 
   const filteredDoctors = useMemo(() => {
@@ -47,7 +55,7 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
               aria-pressed={filterDept === dept.id}
               onClick={() => setFilterDept(dept.id)}
             >
-              {dept.name.split('&')[0].trim()}
+              {dept.label}
             </button>
           ))}
         </div>

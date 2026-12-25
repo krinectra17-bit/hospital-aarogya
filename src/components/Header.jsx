@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { HOSPITAL_INFO, NAV_LINKS } from '../data/hospitalData';
 
@@ -8,6 +8,7 @@ export default function Header({
   onJumpToBooking,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 78rem)');
@@ -19,14 +20,25 @@ export default function Header({
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    document.documentElement.classList.toggle('nav-locked', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+
+    if (!menuOpen) {
+      return undefined;
+    }
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        toggleRef.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.documentElement.classList.remove('nav-locked');
+      document.body.style.overflow = '';
+    };
   }, [menuOpen]);
 
   const handleNavClick = (event, item) => {
@@ -109,6 +121,7 @@ export default function Header({
           </a>
 
           <button
+            ref={toggleRef}
             type="button"
             className="menu-toggle"
             aria-expanded={menuOpen}
@@ -127,8 +140,8 @@ export default function Header({
 
       <div
         id="mobile-nav-drawer"
-        className="mobile-drawer"
-        hidden={!menuOpen}
+        className={`mobile-drawer${menuOpen ? ' is-open' : ''}`}
+        aria-hidden={!menuOpen}
       >
         <div className="container mobile-drawer__inner">
           <nav aria-label="Mobile navigation">
@@ -142,6 +155,7 @@ export default function Header({
                       className={`mobile-drawer__link${isRateActive ? ' is-current' : ''}`}
                       href={item.route === '/rate-list' ? '/rate-list' : item.href}
                       aria-current={isRateActive ? 'page' : undefined}
+                      tabIndex={menuOpen ? undefined : -1}
                       onClick={(event) => handleNavClick(event, item)}
                     >
                       {item.label}
@@ -156,6 +170,7 @@ export default function Header({
             <a
               className="btn btn--quiet"
               href={HOSPITAL_INFO.phones.emergencyHref}
+              tabIndex={menuOpen ? undefined : -1}
             >
               <Phone size={18} strokeWidth={2} aria-hidden="true" />
               <span>Emergency {HOSPITAL_INFO.phones.emergencyDisplay}</span>
@@ -163,6 +178,7 @@ export default function Header({
             <a
               className="btn"
               href="#appointment"
+              tabIndex={menuOpen ? undefined : -1}
               onClick={handleBookClick}
             >
               Book appointment

@@ -300,6 +300,10 @@ export default function AppointmentSection({
                       {dept.name}
                     </option>
                   ))}
+                  <optgroup label="Allied &amp; Emergency Clinics">
+                    <option value="oncology">Oncology &amp; Cancer Care</option>
+                    <option value="emergency">Critical Care &amp; Emergency</option>
+                  </optgroup>
                 </select>
                 <p
                   id="appt-dept-help"

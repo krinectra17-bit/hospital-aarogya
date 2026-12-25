@@ -11,7 +11,7 @@ export default function HeroSection({ onJumpToBooking }) {
         <div className="hero__content">
           <h1 id="hero-title">Specialist care built around your recovery.</h1>
           <p className="lead hero__lead">
-            Fourteen clinical departments, transparent tariffs, and specialist consultations in one campus.
+            Eight clinical departments, transparent tariffs, and specialist consultations in one campus.
           </p>
 
           <div className="hero__actions">
