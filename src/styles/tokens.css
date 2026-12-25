@@ -20,7 +20,7 @@
   --space-3xl: 96px;
   --space-4xl: 144px;
 
-  /* Typography scale */
+  /* Typography scale (Mobile-first fluid sizing) */
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -28,11 +28,11 @@
   --text-xl: 1.5rem;
   --text-2xl: 1.875rem;
   --text-3xl: 2.375rem;
-  --text-display-s: clamp(2.125rem, 3.2vw + 0.5rem, 3.25rem);
-  --text-display: clamp(2.5rem, 4.2vw + 0.75rem, 4.25rem);
-  --text-section: clamp(1.875rem, 2.2vw + 0.875rem, 2.875rem);
-  --text-title: clamp(1.1875rem, 0.6vw + 0.9rem, 1.5rem);
-  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+  --text-display-s: clamp(1.75rem, 4.5vw + 0.45rem, 3.25rem);
+  --text-display: clamp(1.95rem, 5.5vw + 0.5rem, 4.25rem);
+  --text-section: clamp(1.5rem, 4vw + 0.55rem, 2.875rem);
+  --text-title: clamp(1.125rem, 0.7vw + 0.9rem, 1.5rem);
+  --text-lead: clamp(1rem, 0.45vw + 0.9rem, 1.25rem);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,13 +42,13 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  /* Layout grid */
+  /* Layout grid (Mobile-first defaults: 320px+) */
   --container: 1380px;
-  --gutter: 48px;
-  --gap-columns: 32px;
-  --section-gap-s: 64px;
-  --section-gap: 88px;
-  --section-gap-l: 112px;
+  --gutter: 16px;
+  --gap-columns: 16px;
+  --section-gap-s: 40px;
+  --section-gap: 52px;
+  --section-gap-l: 64px;
 
   /* Z-index layers */
   --z-base: 1;
@@ -107,32 +107,26 @@
   --rule-hair: 1px;
   --shadow-subtle: 0 1px 2px oklch(21% 0.036 196 / 0.05);
   --shadow-panel: 0 12px 32px oklch(21% 0.036 196 / 0.08);
-  --nav-height: 76px;
+  --nav-height: 68px;
 }
 
-@media (max-width: 64rem) {
+@media (min-width: 40rem) {
   :root {
     --gutter: 24px;
+    --gap-columns: 24px;
     --section-gap-s: 48px;
     --section-gap: 64px;
     --section-gap-l: 80px;
+    --nav-height: 76px;
   }
 }
 
-@media (max-width: 40rem) {
+@media (min-width: 64rem) {
   :root {
-    --gutter: 16px;
-    --gap-columns: 16px;
-    --section-gap-s: 40px;
-    --section-gap: 56px;
-    --section-gap-l: 64px;
-  }
-}
-
-@media (max-width: 26rem) {
-  :root {
-    --text-display: clamp(1.95rem, 6.2vw + 0.5rem, 4.25rem);
-    --text-display-s: clamp(1.75rem, 4.8vw + 0.45rem, 3.25rem);
-    --text-section: clamp(1.5rem, 4.5vw + 0.55rem, 2.875rem);
+    --gutter: 48px;
+    --gap-columns: 32px;
+    --section-gap-s: 64px;
+    --section-gap: 88px;
+    --section-gap-l: 112px;
   }
 }
