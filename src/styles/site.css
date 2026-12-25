@@ -840,17 +840,17 @@
   color: var(--color-muted);
 }
 
-/* All Clinical Departments Grid (Mobile-first cards) */
+/* All Clinical Departments Grid (Mobile-first compact cards) */
 .dept-all-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 
 .dept-card {
   display: flex;
   flex-direction: column;
-  padding: var(--space-md);
+  padding: 0.6875rem 0.75rem;
   background-color: var(--color-paper);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
@@ -859,19 +859,21 @@
 }
 
 .dept-card h3 {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
+  line-height: 1.2;
   color: var(--color-ink);
-  margin-bottom: var(--space-xs);
+  margin-bottom: var(--space-3xs);
 }
 
 .dept-card__wing {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  font-size: var(--text-xs);
+  font-size: 0.6875rem;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--color-accent);
-  margin-bottom: var(--space-2xs);
+  margin-bottom: var(--space-3xs);
 }
 
 .dept-card__wing svg {
@@ -879,80 +881,93 @@
 }
 
 .dept-card__summary {
-  font-size: var(--text-sm);
+  font-size: 0.75rem;
+  line-height: 1.35;
   color: var(--color-ink-2);
-  margin-bottom: var(--space-md);
+  margin-bottom: 0.375rem;
 }
 
 .dept-card__services {
-  margin-bottom: var(--space-md);
-  padding-top: var(--space-sm);
+  margin-bottom: 0.375rem;
+  padding-top: 0.375rem;
   border-top: var(--rule-hair) solid var(--color-rule-2);
 }
 
 .dept-card__services h4 {
   font-family: var(--font-body);
-  font-size: var(--text-xs);
+  font-size: 0.625rem;
   font-weight: 600;
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  margin-bottom: var(--space-2xs);
+  margin-bottom: var(--space-3xs);
 }
 
 .dept-card__services ul {
   margin: 0;
-  padding-left: var(--space-md);
+  padding-left: 0.875rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xs);
-  font-size: var(--text-xs);
+  gap: 1px;
+  font-size: 0.72rem;
+  line-height: 1.28;
   color: var(--color-ink-2);
 }
 
 .dept-card__schedule {
-  margin: auto 0 var(--space-md);
-  padding-top: var(--space-sm);
+  margin: auto 0 var(--space-xs);
+  padding-top: 0.375rem;
   border-top: var(--rule-hair) solid var(--color-rule-2);
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
+}
+
+.dept-card__schedule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 6.25rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-xs);
 }
 
 .dept-card__schedule-row dt {
   display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  font-size: var(--text-xs);
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0.6875rem;
+  line-height: 1.25;
   font-weight: 600;
   color: var(--color-accent);
+  min-width: 0;
 }
 
 .dept-card__schedule-row dt svg {
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .dept-card__schedule-row dd {
-  margin: var(--space-3xs) 0 0;
-  font-size: var(--text-xs);
+  margin: 0;
+  font-size: 0.72rem;
   color: var(--color-ink-2);
-  line-height: 1.4;
+  line-height: 1.28;
   overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .dept-card__actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-xs);
 }
 
 .dept-card__actions .btn,
 .dept-card__actions .table-action-link {
-  flex: 1 1 auto;
+  width: 100%;
   justify-content: center;
-  min-height: 44px;
-  padding: var(--space-xs) var(--space-sm);
-  font-size: var(--text-xs);
+  min-height: 40px;
+  padding: 0.25rem var(--space-xs);
+  font-size: 0.75rem;
 }
 
 /* Shared Details Panel & Department Modal */
@@ -2455,6 +2470,86 @@
   .dept-card,
   .doctor-dialog__surface {
     padding: var(--space-lg);
+  }
+
+  .dept-all-grid {
+    gap: var(--space-md);
+  }
+
+  .dept-card h3 {
+    font-size: var(--text-lg);
+    line-height: inherit;
+    margin-bottom: var(--space-xs);
+  }
+
+  .dept-card__wing {
+    font-size: var(--text-xs);
+    line-height: inherit;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .dept-card__summary {
+    font-size: var(--text-sm);
+    line-height: inherit;
+    margin-bottom: var(--space-md);
+  }
+
+  .dept-card__services {
+    margin-bottom: var(--space-md);
+    padding-top: var(--space-sm);
+  }
+
+  .dept-card__services h4 {
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .dept-card__services ul {
+    padding-left: var(--space-md);
+    gap: var(--space-3xs);
+    font-size: var(--text-xs);
+    line-height: inherit;
+  }
+
+  .dept-card__schedule {
+    margin: auto 0 var(--space-md);
+    padding-top: var(--space-sm);
+    gap: var(--space-xs);
+  }
+
+  .dept-card__schedule-row {
+    display: block;
+  }
+
+  .dept-card__schedule-row dt {
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--text-xs);
+    line-height: inherit;
+  }
+
+  .dept-card__schedule-row dt svg {
+    margin-top: 0;
+  }
+
+  .dept-card__schedule-row dd {
+    margin: var(--space-3xs) 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
+  .dept-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .dept-card__actions .btn,
+  .dept-card__actions .table-action-link {
+    width: auto;
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-xs);
   }
 
   .doctor-dialog {
