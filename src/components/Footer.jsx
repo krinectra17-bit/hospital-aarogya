@@ -74,10 +74,10 @@ export default function Footer({ onNavigate }) {
                 </li>
                 <li>
                   <a
-                    href="#opd-timings"
-                    onClick={(event) => handleLink(event, { route: '/', href: '#opd-timings' })}
+                    href="#departments"
+                    onClick={(event) => handleLink(event, { route: '/', href: '#departments' })}
                   >
-                    Department OPD Timings
+                    Departments &amp; OPD Timings
                   </a>
                 </li>
                 <li>

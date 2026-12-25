@@ -858,10 +858,17 @@
 }
 
 .dept-card__wing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--color-accent);
   margin-bottom: var(--space-2xs);
+}
+
+.dept-card__wing svg {
+  flex-shrink: 0;
 }
 
 .dept-card__summary {
@@ -896,16 +903,34 @@
   color: var(--color-ink-2);
 }
 
-.dept-card__opd {
+.dept-card__schedule {
+  margin: auto 0 var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.dept-card__schedule-row dt {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  margin-top: auto;
-  padding-top: var(--space-xs);
-  margin-bottom: var(--space-sm);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
+  gap: var(--space-2xs);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.dept-card__schedule-row dt svg {
+  flex-shrink: 0;
+}
+
+.dept-card__schedule-row dd {
+  margin: var(--space-3xs) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
 .dept-card__actions {
@@ -1279,40 +1304,6 @@
 
 .doctor-dialog__actions .btn {
   width: 100%;
-}
-
-/* OPD Schedules */
-.opd-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-bottom: var(--space-lg);
-}
-
-.opd-controls .doctor-filters {
-  margin-bottom: 0;
-}
-
-.opd-note {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: var(--space-xs);
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
-.opd-note svg {
-  flex-shrink: 0;
-  margin-top: var(--space-3xs);
-}
-
-.opd-table__sub {
-  margin-top: var(--space-3xs);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
 }
 
 /* Treatments & Capabilities (Deep Teal Architectural Band) */

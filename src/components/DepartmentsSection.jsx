@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
-  Building2,
   CalendarPlus,
   Clock,
   Eye,
+  GraduationCap,
+  MapPin,
   Stethoscope,
   X,
 } from 'lucide-react';
@@ -57,7 +58,7 @@ export default function DepartmentsSection({
         <div className="split-header">
           <h2 id="departments-heading">All Clinical Departments</h2>
           <p className="lead">
-            Explore our eight core medical and surgical departments. Review key treatments below, open detailed clinic specifications, or schedule an outpatient appointment.
+            Explore all eight clinical departments with integrated OPD days, morning and evening consultation timings, campus wing locations, consultant qualifications, and direct appointment booking.
           </p>
         </div>
 
@@ -69,7 +70,11 @@ export default function DepartmentsSection({
               className="dept-card"
               aria-labelledby={`dept-card-title-${dept.id}`}
             >
-              <p className="dept-card__wing">{dept.wing}</p>
+              <p className="dept-card__wing">
+                <MapPin size={14} strokeWidth={1.9} aria-hidden="true" />
+                <span>{dept.wing}</span>
+              </p>
+
               <h3 id={`dept-card-title-${dept.id}`}>{dept.name}</h3>
               <p className="dept-card__summary">{dept.summary}</p>
 
@@ -82,10 +87,33 @@ export default function DepartmentsSection({
                 </ul>
               </div>
 
-              <p className="dept-card__opd num">
-                <Clock size={14} strokeWidth={1.8} aria-hidden="true" />
-                <span>{dept.opdDays}: {dept.opdHours}</span>
-              </p>
+              <dl className="dept-card__schedule">
+                <div className="dept-card__schedule-row">
+                  <dt>
+                    <Stethoscope size={13} strokeWidth={1.9} aria-hidden="true" />
+                    <span>Doctors</span>
+                  </dt>
+                  <dd>{dept.doctorAvailability}</dd>
+                </div>
+                <div className="dept-card__schedule-row">
+                  <dt>
+                    <GraduationCap size={13} strokeWidth={1.9} aria-hidden="true" />
+                    <span>Qualifications</span>
+                  </dt>
+                  <dd>{dept.doctorQualifications}</dd>
+                </div>
+                <div className="dept-card__schedule-row">
+                  <dt>
+                    <Clock size={13} strokeWidth={1.9} aria-hidden="true" />
+                    <span>OPD ({dept.opdDays})</span>
+                  </dt>
+                  <dd className="num">
+                    Morning: {dept.opdMorning}
+                    <br />
+                    Evening: {dept.opdEvening}
+                  </dd>
+                </div>
+              </dl>
 
               <div className="dept-card__actions">
                 <button
@@ -131,7 +159,7 @@ export default function DepartmentsSection({
           <div className="doctor-dialog__surface">
             <div className="doctor-dialog__top">
               <p className="doctor-dialog__demo-tag">
-                Clinical Department Specification (Illustrative Demo)
+                Clinical Department &amp; OPD Schedule (Illustrative Demo)
               </p>
               <button
                 ref={closeButtonRef}
@@ -156,7 +184,7 @@ export default function DepartmentsSection({
             <div className="dept-dialog__header">
               <h2 id="dept-dialog-title">{modalDept.name}</h2>
               <p className="dept-panel__wing">
-                <Building2 size={16} strokeWidth={1.8} aria-hidden="true" />
+                <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
                 <span>{modalDept.wing}</span>
               </p>
             </div>
@@ -165,7 +193,7 @@ export default function DepartmentsSection({
 
             <div className="dept-panel__lists">
               <div>
-                <h4>Key treatments &amp; clinical services</h4>
+                <h4>Treatments &amp; services</h4>
                 <ul>
                   {modalDept.conditions.map((item) => (
                     <li key={item}>{item}</li>
@@ -184,17 +212,23 @@ export default function DepartmentsSection({
 
             <dl className="doctor-dialog__meta">
               <div>
-                <dt>OPD Consultation Timings</dt>
+                <dt>Available Doctors (Demo)</dt>
+                <dd>{modalDept.doctorAvailability}</dd>
+              </div>
+              <div>
+                <dt>Consultant Qualifications</dt>
+                <dd>{modalDept.doctorQualifications}</dd>
+              </div>
+              <div>
+                <dt>OPD Days &amp; Morning Timings</dt>
                 <dd className="num">
-                  {modalDept.opdDays} | {modalDept.opdHours}
+                  {modalDept.opdDays} | Morning: {modalDept.opdMorning}
                 </dd>
               </div>
               <div>
-                <dt>Consultant Availability (Demo)</dt>
-                <dd>
-                  {modalDept.availabilityNote
-                    ? modalDept.availabilityNote
-                    : leadDoctor?.name}
+                <dt>Evening OPD &amp; Campus Location</dt>
+                <dd className="num">
+                  Evening: {modalDept.opdEvening} | {modalDept.wing}
                 </dd>
               </div>
             </dl>
@@ -211,7 +245,7 @@ export default function DepartmentsSection({
                   }}
                 >
                   <Stethoscope size={17} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{leadDoctor.name}</span>
+                  <span>{leadDoctor.name} Profile</span>
                   <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                 </button>
               )}
@@ -226,7 +260,7 @@ export default function DepartmentsSection({
                 }}
               >
                 <CalendarPlus size={17} strokeWidth={2} aria-hidden="true" />
-                <span>Book in {modalDept.name}</span>
+                <span>Book OPD</span>
               </button>
             </div>
           </div>

@@ -86,7 +86,10 @@ export const DEPARTMENTS = [
     name: 'Cardiology',
     wing: 'East Clinical Block, Level 2',
     opdDays: 'Mon to Sat',
-    opdHours: '09:30 to 13:30 | 16:00 to 19:00',
+    opdMorning: '09:30 to 13:30',
+    opdEvening: '16:00 to 19:00',
+    doctorAvailability: 'Dr. Ananya Deshmukh (Mon, Wed, Fri) & Cardiology Team',
+    doctorQualifications: 'MBBS, MD, DM (Cardiology) (Illustrative Demo)',
     summary:
       'Preventive cardiac care, non-invasive diagnostics, coronary interventions, and structured heart rehabilitation.',
     conditions: [
@@ -110,7 +113,10 @@ export const DEPARTMENTS = [
     name: 'Orthopaedics',
     wing: 'South Pavilion, Level 1',
     opdDays: 'Mon to Sat',
-    opdHours: '09:30 to 13:00 | 14:30 to 18:30',
+    opdMorning: '09:30 to 13:00',
+    opdEvening: '14:30 to 18:30',
+    doctorAvailability: 'Dr. Arjun Malhotra (Mon, Tue, Thu, Sat) & Ortho Panel',
+    doctorQualifications: 'MBBS, MS (Orthopaedics) (Illustrative Demo)',
     summary:
       'Joint preservation, computer-navigated joint replacement, fracture management, and sports physiotherapy.',
     conditions: [
@@ -134,7 +140,10 @@ export const DEPARTMENTS = [
     name: 'Gynaecology',
     wing: 'Family Pavilion, Level 3',
     opdDays: 'Mon to Sat',
-    opdHours: '09:30 to 13:30 | 16:00 to 18:30',
+    opdMorning: '09:30 to 13:30',
+    opdEvening: '16:00 to 18:30',
+    doctorAvailability: 'Senior Gynaecologist & Obstetrics Rotational Panel (Demo)',
+    doctorQualifications: 'MBBS, MS / DGO (Obstetrics & Gynaecology) (Illustrative Demo)',
     summary:
       'Antenatal care, preventive women’s health screening, obstetric ultrasound, and endocrine consultations.',
     conditions: [
@@ -159,7 +168,10 @@ export const DEPARTMENTS = [
     name: 'Paediatrics',
     wing: 'Family Pavilion, Level 2',
     opdDays: 'Mon to Sat',
-    opdHours: '09:00 to 13:00 | 17:00 to 19:30',
+    opdMorning: '09:00 to 13:00',
+    opdEvening: '17:00 to 19:30',
+    doctorAvailability: 'Dr. Meera Subramanian (Mon to Sat) & Immunisation Desk',
+    doctorQualifications: 'MBBS, MD (Paediatrics), Fellowship Neonatology (Illustrative Demo)',
     summary:
       'Newborn intensive support, childhood immunisation schedules, respiratory clinics, and growth monitoring.',
     conditions: [
@@ -183,7 +195,10 @@ export const DEPARTMENTS = [
     name: 'Dermatology',
     wing: 'East Clinical Block, Level 1',
     opdDays: 'Mon to Sat',
-    opdHours: '10:00 to 14:00 | 15:30 to 19:00',
+    opdMorning: '10:00 to 14:00',
+    opdEvening: '15:30 to 19:00',
+    doctorAvailability: 'Rotational Senior Skin & Trichology Consultants (Demo)',
+    doctorQualifications: 'MBBS, MD / DNB (Dermatology & Venereology) (Illustrative Demo)',
     summary:
       'Evidence-based outpatient dermatology for allergic rashes, acne care, hair disorders, and minor skin procedures.',
     conditions: [
@@ -208,7 +223,10 @@ export const DEPARTMENTS = [
     name: 'General Medicine',
     wing: 'Main Atrium Block, Level 1',
     opdDays: 'Mon to Sat',
-    opdHours: '08:30 to 13:30 | 16:00 to 20:00',
+    opdMorning: '08:30 to 13:30',
+    opdEvening: '16:00 to 20:00',
+    doctorAvailability: 'Internal Medicine Physician OPD Team (Mon to Sat) (Demo)',
+    doctorQualifications: 'MBBS, MD (General & Internal Medicine) (Illustrative Demo)',
     summary:
       'First-contact adult physician consultations for fevers, metabolic disorders, chronic illness review, and preventive health.',
     conditions: [
@@ -233,7 +251,10 @@ export const DEPARTMENTS = [
     name: 'Dentistry',
     wing: 'East Clinical Block, Level 1',
     opdDays: 'Mon to Sat',
-    opdHours: '10:00 to 14:00 | 15:30 to 19:00',
+    opdMorning: '10:00 to 14:00',
+    opdEvening: '15:30 to 19:00',
+    doctorAvailability: 'Dental Surgery & Periodontics OPD Consultants (Demo)',
+    doctorQualifications: 'BDS, MDS (Conservative Dentistry & Oral Surgery) (Illustrative Demo)',
     summary:
       'Outpatient oral hygiene, ultrasonic scaling, restorative dental care, and painless simple extractions.',
     conditions: [
@@ -258,7 +279,10 @@ export const DEPARTMENTS = [
     name: 'Neurology',
     wing: 'North Tower, Level 4',
     opdDays: 'Mon to Sat',
-    opdHours: '10:00 to 14:00 | 16:30 to 19:00',
+    opdMorning: '10:00 to 14:00',
+    opdEvening: '16:30 to 19:00',
+    doctorAvailability: 'Dr. Vikramaditya Nair (Tue, Thu, Sat) & Neuro Clinic',
+    doctorQualifications: 'MBBS, MS, MCh (Neurosurgery) / DM (Neurology) (Illustrative Demo)',
     summary:
       'Acute stroke evaluation, epilepsy monitoring, movement disorder clinics, and cranial/spinal neurosurgical care.',
     conditions: [
@@ -405,99 +429,6 @@ export const DOCTORS = [
     bio: 'Illustrative demo profile representing a critical care specialist overseeing 24-hour emergency triage, ICU ventilator care, and rapid multidisciplinary escalation.',
     imageKey: 'doctor6',
     imageAlt: 'Illustrative portrait of Dr. Rohan Kulkarni in deep teal clinical attire and white coat',
-  },
-];
-
-export const OPD_SCHEDULES = [
-  {
-    departmentId: 'cardiology',
-    department: 'Cardiology',
-    days: 'Mon to Sat',
-    morning: '09:30 to 13:30',
-    evening: '16:00 to 19:00',
-    wing: 'East Clinical Block, Level 2',
-    availability: 'Dr. Ananya Deshmukh (Mon, Wed, Fri) & Cardiology Team',
-    category: 'weekday',
-  },
-  {
-    departmentId: 'orthopaedics',
-    department: 'Orthopaedics',
-    days: 'Mon to Sat',
-    morning: '09:30 to 13:00',
-    evening: '14:30 to 18:30',
-    wing: 'South Pavilion, Level 1',
-    availability: 'Dr. Arjun Malhotra (Mon, Tue, Thu, Sat)',
-    category: 'weekday',
-  },
-  {
-    departmentId: 'gynaecology',
-    department: 'Gynaecology',
-    days: 'Mon to Sat',
-    morning: '09:30 to 13:30',
-    evening: '16:00 to 18:30',
-    wing: 'Family Pavilion, Level 3',
-    availability: 'Rotational Senior Gynaecologist OPD Panel (Demo)',
-    category: 'weekday',
-  },
-  {
-    departmentId: 'paediatrics',
-    department: 'Paediatrics',
-    days: 'Mon to Sat',
-    morning: '09:00 to 13:00',
-    evening: '17:00 to 19:30',
-    wing: 'Family Pavilion, Level 2',
-    availability: 'Dr. Meera Subramanian (Mon to Sat) & Vaccination Desk',
-    category: 'saturday',
-  },
-  {
-    departmentId: 'dermatology',
-    department: 'Dermatology',
-    days: 'Mon to Sat',
-    morning: '10:00 to 14:00',
-    evening: '15:30 to 19:00',
-    wing: 'East Clinical Block, Level 1',
-    availability: 'Rotational Senior Skin & Allergy Consultants (Demo)',
-    category: 'saturday',
-  },
-  {
-    departmentId: 'general-medicine',
-    department: 'General Medicine',
-    days: 'Mon to Sat',
-    morning: '08:30 to 13:30',
-    evening: '16:00 to 20:00',
-    wing: 'Main Atrium Block, Level 1',
-    availability: 'Senior Physician & Internal Medicine Panel (Demo)',
-    category: 'weekday',
-  },
-  {
-    departmentId: 'dentistry',
-    department: 'Dentistry',
-    days: 'Mon to Sat',
-    morning: '10:00 to 14:00',
-    evening: '15:30 to 19:00',
-    wing: 'East Clinical Block, Level 1',
-    availability: 'Rotational Dental & Oral Hygiene Specialists (Demo)',
-    category: 'saturday',
-  },
-  {
-    departmentId: 'neurology',
-    department: 'Neurology',
-    days: 'Mon to Sat',
-    morning: '10:00 to 14:00',
-    evening: '16:30 to 19:00',
-    wing: 'North Tower, Level 4',
-    availability: 'Dr. Vikramaditya Nair (Tue, Thu, Sat) & Neuro Clinic',
-    category: 'weekday',
-  },
-  {
-    departmentId: 'emergency',
-    department: 'Critical Care & Emergency',
-    days: 'All 7 Days',
-    morning: 'Open 24 Hours',
-    evening: '24×7 Acute Triage & ICU',
-    wing: 'Ground Floor, Gate A',
-    availability: 'Dr. Rohan Kulkarni & 24×7 Emergency Duty Physicians',
-    category: 'emergency',
   },
 ];
 

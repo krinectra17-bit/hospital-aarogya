@@ -6,7 +6,6 @@ import HeroSection from './components/HeroSection';
 import AppointmentSection from './components/AppointmentSection';
 import HospitalOverview from './components/HospitalOverview';
 import DepartmentsSection from './components/DepartmentsSection';
-import OpdTimingsSection from './components/OpdTimingsSection';
 import DoctorsSection from './components/DoctorsSection';
 import DoctorModal from './components/DoctorModal';
 import TreatmentsSection from './components/TreatmentsSection';
@@ -161,10 +160,6 @@ export default function App() {
             <DepartmentsSection
               onBookDepartment={(deptId, docId) => jumpToBooking(deptId, docId)}
               onOpenDoctor={setModalDoctorId}
-            />
-
-            <OpdTimingsSection
-              onBookDepartment={(deptId) => jumpToBooking(deptId, '')}
             />
 
             <DoctorsSection
