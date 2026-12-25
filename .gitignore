@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-ssr/
+
+# Local environment & editor files
+.env
+.env.*
+!.env.example
+.vercel/
+*.local
+.DS_Store
+Thumbs.db
