@@ -59,6 +59,22 @@ h4 {
   text-wrap: balance;
 }
 
+:lang(mr) h1,
+:lang(mr) h2,
+:lang(hi) h1,
+:lang(hi) h2 {
+  line-height: 1.26;
+  letter-spacing: 0;
+}
+
+:lang(mr) h3,
+:lang(mr) h4,
+:lang(hi) h3,
+:lang(hi) h4 {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
 h1 {
   max-width: 18ch;
   font-size: var(--text-display);

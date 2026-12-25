@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { VISITOR_INFO } from '../data/hospitalData';
-import { LANGUAGES, PATIENT_RIGHTS_CHARTER } from '../data/multilingualData';
+import { Globe } from 'lucide-react';
+import { PATIENT_RIGHTS_CHARTER } from '../data/multilingualData';
+import { useLanguage } from '../i18n/LanguageContext';
 import HospitalRegistration from './HospitalRegistration';
 import TransparentBilling from './TransparentBilling';
 
 export default function PatientInfoSection({ onOpenRateList }) {
-  const [charterLang, setCharterLang] = useState('en');
-  const charter = PATIENT_RIGHTS_CHARTER[charterLang] || PATIENT_RIGHTS_CHARTER.en;
+  const { language, t, data } = useLanguage();
+  const charter = PATIENT_RIGHTS_CHARTER[language] || PATIENT_RIGHTS_CHARTER.en;
 
   return (
     <section
@@ -16,42 +16,20 @@ export default function PatientInfoSection({ onOpenRateList }) {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="patient-info-heading">
-            Patient information, rights charter, and transparent billing
-          </h2>
-          <p className="lead">
-            Explore our trilingual Patient Rights Charter, illustrative hospital registration placeholder, itemised billing guidance, and visiting hours.
-          </p>
+          <h2 id="patient-info-heading">{t.patientInfo.title}</h2>
+          <p className="lead">{t.patientInfo.lead}</p>
         </div>
 
-        <div className="charter-block" lang={charterLang}>
+        <div className="charter-block" lang={language}>
           <div className="charter-block__top">
             <div>
               <h3>{charter.heading}</h3>
               <p className="charter-block__sub">{charter.subheading}</p>
             </div>
 
-            <div
-              className="lang-tabs"
-              role="tablist"
-              aria-label="Patient rights charter language"
-            >
-              {LANGUAGES.map((lang) => {
-                const isActive = charterLang === lang.id;
-                return (
-                  <button
-                    key={lang.id}
-                    type="button"
-                    role="tab"
-                    id={`charter-lang-${lang.id}`}
-                    aria-selected={isActive}
-                    className={`lang-tab${isActive ? ' is-active' : ''}`}
-                    onClick={() => setCharterLang(lang.id)}
-                  >
-                    {lang.label}
-                  </button>
-                );
-              })}
+            <div className="lang-sync-note" role="status">
+              <Globe size={14} strokeWidth={2} aria-hidden="true" />
+              <span>{t.patientInfo.activeLangNote}</span>
             </div>
           </div>
 
@@ -77,9 +55,9 @@ export default function PatientInfoSection({ onOpenRateList }) {
         </div>
 
         <div className="visitor-guide">
-          <h3>Visiting hours and admission essentials</h3>
+          <h3>{t.patientInfo.visitorHeading}</h3>
           <dl className="visitor-dl">
-            {VISITOR_INFO.map((entry) => (
+            {data.visitorInfo.map((entry) => (
               <div className="visitor-dl__row" key={entry.term}>
                 <dt>{entry.term}</dt>
                 <dd>{entry.detail}</dd>

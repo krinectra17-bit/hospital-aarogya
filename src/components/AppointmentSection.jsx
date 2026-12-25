@@ -1,19 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, CheckCircle2, MessageCircle, Phone, RotateCcw } from 'lucide-react';
-import { DEPARTMENTS, DOCTORS, HOSPITAL_INFO } from '../data/hospitalData';
 import {
   buildWhatsAppBookingUrl,
   formatReadableDate,
   getTodayIsoDate,
+  resolveDepartmentLabel,
   validateAppointmentField,
   validateAppointmentForm,
 } from '../utils/booking';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const VISIT_TYPES = [
-  'Consultation',
-  'Follow-up',
-  'Health Check',
-];
+const VISIT_TYPE_KEYS = ['consultation', 'followup', 'healthCheck'];
 
 export default function AppointmentSection({
   selectedDepartmentId,
@@ -22,6 +19,8 @@ export default function AppointmentSection({
   onDoctorSelect,
   focusTrigger,
 }) {
+  const { language, t, data } = useLanguage();
+  const { departments, doctors, hospitalInfo } = data;
   const todayIso = useMemo(() => getTodayIsoDate(), []);
   const nameInputRef = useRef(null);
   const phoneInputRef = useRef(null);
@@ -31,10 +30,10 @@ export default function AppointmentSection({
   const [formValues, setFormValues] = useState({
     patientName: '',
     phone: '',
-    departmentId: selectedDepartmentId || DEPARTMENTS[0].id,
+    departmentId: selectedDepartmentId || departments[0].id,
     doctorId: selectedDoctorId || '',
     date: todayIso,
-    visitType: VISIT_TYPES[0],
+    visitType: VISIT_TYPE_KEYS[0],
   });
 
   const [touched, setTouched] = useState({});
@@ -57,23 +56,23 @@ export default function AppointmentSection({
   }, [focusTrigger]);
 
   const departmentDoctors = useMemo(
-    () => DOCTORS.filter((doc) => doc.departmentId === formValues.departmentId),
-    [formValues.departmentId]
+    () => doctors.filter((doc) => doc.departmentId === formValues.departmentId),
+    [doctors, formValues.departmentId]
   );
 
   const otherDoctors = useMemo(
-    () => DOCTORS.filter((doc) => doc.departmentId !== formValues.departmentId),
-    [formValues.departmentId]
+    () => doctors.filter((doc) => doc.departmentId !== formValues.departmentId),
+    [doctors, formValues.departmentId]
   );
 
   const selectedDoctor = useMemo(
-    () => DOCTORS.find((doc) => doc.id === formValues.doctorId) || null,
-    [formValues.doctorId]
+    () => doctors.find((doc) => doc.id === formValues.doctorId) || null,
+    [doctors, formValues.doctorId]
   );
 
-  const selectedDepartment = useMemo(
-    () => DEPARTMENTS.find((dept) => dept.id === formValues.departmentId) || DEPARTMENTS[0],
-    [formValues.departmentId]
+  const selectedDepartmentName = useMemo(
+    () => resolveDepartmentLabel(formValues.departmentId, language),
+    [formValues.departmentId, language]
   );
 
   const handleFieldChange = (field, value) => {
@@ -81,7 +80,7 @@ export default function AppointmentSection({
 
     if (field === 'departmentId') {
       onDepartmentSelect?.(value);
-      const stillMatches = DOCTORS.some(
+      const stillMatches = doctors.some(
         (doc) => doc.id === formValues.doctorId && doc.departmentId === value
       );
       if (!stillMatches) {
@@ -94,7 +93,7 @@ export default function AppointmentSection({
       }));
     } else if (field === 'doctorId') {
       onDoctorSelect?.(value);
-      const docObj = value ? DOCTORS.find((d) => d.id === value) : null;
+      const docObj = value ? doctors.find((d) => d.id === value) : null;
       const switchedDept = docObj && docObj.departmentId !== formValues.departmentId;
       if (switchedDept) {
         onDepartmentSelect?.(docObj.departmentId);
@@ -147,10 +146,12 @@ export default function AppointmentSection({
     }
 
     setSubmittedRecord({
-      ...formValues,
-      departmentName: selectedDepartment.name,
-      doctorName: selectedDoctor ? selectedDoctor.name : 'First available department specialist',
-      whatsappUrl: buildWhatsAppBookingUrl(formValues),
+      patientName: formValues.patientName.trim(),
+      phone: formValues.phone.trim(),
+      departmentId: formValues.departmentId,
+      doctorId: formValues.doctorId,
+      date: formValues.date,
+      visitType: formValues.visitType,
     });
   };
 
@@ -159,16 +160,25 @@ export default function AppointmentSection({
     setFormValues({
       patientName: '',
       phone: '',
-      departmentId: DEPARTMENTS[0].id,
+      departmentId: departments[0].id,
       doctorId: '',
       date: todayIso,
-      visitType: VISIT_TYPES[0],
+      visitType: VISIT_TYPE_KEYS[0],
     });
     setTouched({});
     setErrors({});
-    onDepartmentSelect?.(DEPARTMENTS[0].id);
+    onDepartmentSelect?.(departments[0].id);
     onDoctorSelect?.('');
   };
+
+  const getErrorText = (field) => {
+    const code = errors[field];
+    return code ? t.appointment.errors[code] || '' : '';
+  };
+
+  const submittedDoctor = submittedRecord
+    ? doctors.find((d) => d.id === submittedRecord.doctorId) || null
+    : null;
 
   return (
     <section
@@ -178,20 +188,18 @@ export default function AppointmentSection({
     >
       <div className="container booking-grid">
         <div className="booking-intro">
-          <h2 id="appointment-heading">Book an outpatient consultation</h2>
-          <p className="lead">
-            Select your department, preferred specialist, and consultation date. Form validation runs locally and prepares a pre-filled WhatsApp inquiry for this demonstration.
-          </p>
+          <h2 id="appointment-heading">{t.appointment.title}</h2>
+          <p className="lead">{t.appointment.lead}</p>
 
           <div className="booking-direct">
             <div className="booking-direct__item">
               <Phone size={18} strokeWidth={1.8} aria-hidden="true" />
               <div>
-                <h3>Prefer telephone scheduling</h3>
+                <h3>{t.appointment.telHeading}</h3>
                 <p>
-                  Outpatient desk open Monday to Saturday, 08:00 to 20:00.{' '}
-                  <a className="inline-tel num" href={HOSPITAL_INFO.phones.appointmentsHref}>
-                    Call {HOSPITAL_INFO.phones.appointmentsDisplay}
+                  {t.appointment.telHoursBefore}{' '}
+                  <a className="inline-tel num" href={hospitalInfo.phones.appointmentsHref}>
+                    {t.appointment.telCallPrefix} {hospitalInfo.phones.appointmentsDisplay}
                   </a>
                 </p>
               </div>
@@ -200,10 +208,8 @@ export default function AppointmentSection({
             <div className="booking-direct__item">
               <Calendar size={18} strokeWidth={1.8} aria-hidden="true" />
               <div>
-                <h3>Illustrative demo submission</h3>
-                <p>
-                  No live hospital system is connected. Validated requests generate a local summary preview and optional WhatsApp inquiry link.
-                </p>
+                <h3>{t.appointment.demoSubmitHeading}</h3>
+                <p>{t.appointment.demoSubmitBody}</p>
               </div>
             </div>
           </div>
@@ -211,10 +217,12 @@ export default function AppointmentSection({
           {selectedDoctor && (
             <div className="booking-selection-note" role="status">
               <p>
-                <strong>Selected specialist:</strong> {selectedDoctor.name} ({selectedDoctor.departmentName})
+                <strong>{t.appointment.selectedSpecialistLabel}</strong> {selectedDoctor.name} (
+                {selectedDoctor.departmentName})
               </p>
               <p className="booking-selection-note__sub">
-                OPD timing: {selectedDoctor.opdSchedule} | Sample fee: {selectedDoctor.sampleFee}
+                {t.appointment.opdTimingLabel} {selectedDoctor.opdSchedule} |{' '}
+                {t.appointment.sampleFeeLabel} {selectedDoctor.sampleFee}
               </p>
             </div>
           )}
@@ -225,7 +233,8 @@ export default function AppointmentSection({
             <div className="form-row-2">
               <div className="field">
                 <label htmlFor="appt-name">
-                  Patient name <span className="field__req">(required)</span>
+                  {t.appointment.patientNameLabel}{' '}
+                  <span className="field__req">{t.appointment.requiredTag}</span>
                 </label>
                 <input
                   ref={nameInputRef}
@@ -233,7 +242,7 @@ export default function AppointmentSection({
                   name="patientName"
                   type="text"
                   autoComplete="name"
-                  placeholder="Full name as on ID"
+                  placeholder={t.appointment.patientNamePlaceholder}
                   value={formValues.patientName}
                   aria-required="true"
                   aria-invalid={Boolean(errors.patientName)}
@@ -246,13 +255,14 @@ export default function AppointmentSection({
                   className={`field__help${errors.patientName ? ' field__help--error' : ''}`}
                   aria-live="polite"
                 >
-                  {errors.patientName || ''}
+                  {getErrorText('patientName')}
                 </p>
               </div>
 
               <div className="field">
                 <label htmlFor="appt-phone">
-                  Phone number <span className="field__req">(required)</span>
+                  {t.appointment.phoneLabel}{' '}
+                  <span className="field__req">{t.appointment.requiredTag}</span>
                 </label>
                 <input
                   ref={phoneInputRef}
@@ -261,7 +271,7 @@ export default function AppointmentSection({
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
-                  placeholder="+91 98000 12345"
+                  placeholder={t.appointment.phonePlaceholder}
                   value={formValues.phone}
                   aria-required="true"
                   aria-invalid={Boolean(errors.phone)}
@@ -274,7 +284,7 @@ export default function AppointmentSection({
                   className={`field__help${errors.phone ? ' field__help--error' : ''}`}
                   aria-live="polite"
                 >
-                  {errors.phone || ''}
+                  {getErrorText('phone')}
                 </p>
               </div>
             </div>
@@ -282,7 +292,8 @@ export default function AppointmentSection({
             <div className="form-row-2">
               <div className="field">
                 <label htmlFor="appt-department">
-                  Department <span className="field__req">(required)</span>
+                  {t.appointment.departmentLabel}{' '}
+                  <span className="field__req">{t.appointment.requiredTag}</span>
                 </label>
                 <select
                   ref={departmentSelectRef}
@@ -295,14 +306,14 @@ export default function AppointmentSection({
                   onChange={(e) => handleFieldChange('departmentId', e.target.value)}
                   onBlur={() => handleFieldBlur('departmentId')}
                 >
-                  {DEPARTMENTS.map((dept) => (
+                  {departments.map((dept) => (
                     <option key={dept.id} value={dept.id}>
                       {dept.name}
                     </option>
                   ))}
-                  <optgroup label="Allied &amp; Emergency Clinics">
-                    <option value="oncology">Oncology &amp; Cancer Care</option>
-                    <option value="emergency">Critical Care &amp; Emergency</option>
+                  <optgroup label={t.appointment.alliedGroupLabel}>
+                    <option value="oncology">{t.appointment.oncologyOption}</option>
+                    <option value="emergency">{t.appointment.emergencyOption}</option>
                   </optgroup>
                 </select>
                 <p
@@ -310,21 +321,23 @@ export default function AppointmentSection({
                   className={`field__help${errors.departmentId ? ' field__help--error' : ''}`}
                   aria-live="polite"
                 >
-                  {errors.departmentId || ''}
+                  {getErrorText('departmentId')}
                 </p>
               </div>
 
               <div className="field">
-                <label htmlFor="appt-doctor">Preferred doctor</label>
+                <label htmlFor="appt-doctor">{t.appointment.doctorLabel}</label>
                 <select
                   id="appt-doctor"
                   name="doctorId"
                   value={formValues.doctorId}
                   onChange={(e) => handleFieldChange('doctorId', e.target.value)}
                 >
-                  <option value="">Any available specialist</option>
+                  <option value="">{t.appointment.anyDoctorOption}</option>
                   {departmentDoctors.length > 0 && (
-                    <optgroup label={`${selectedDepartment.name} Specialists`}>
+                    <optgroup
+                      label={`${selectedDepartmentName} — ${t.appointment.specialistsSuffix}`}
+                    >
                       {departmentDoctors.map((doc) => (
                         <option key={doc.id} value={doc.id}>
                           {doc.name}
@@ -332,7 +345,7 @@ export default function AppointmentSection({
                       ))}
                     </optgroup>
                   )}
-                  <optgroup label="Other Clinical Departments">
+                  <optgroup label={t.appointment.otherDepartmentsGroup}>
                     {otherDoctors.map((doc) => (
                       <option key={doc.id} value={doc.id}>
                         {doc.name} ({doc.departmentName})
@@ -340,16 +353,15 @@ export default function AppointmentSection({
                     ))}
                   </optgroup>
                 </select>
-                <p className="field__help">
-                  Optional: defaults to the earliest clinic slot.
-                </p>
+                <p className="field__help">{t.appointment.doctorHelp}</p>
               </div>
             </div>
 
             <div className="form-row-2">
               <div className="field">
                 <label htmlFor="appt-date">
-                  Preferred date <span className="field__req">(required)</span>
+                  {t.appointment.dateLabel}{' '}
+                  <span className="field__req">{t.appointment.requiredTag}</span>
                 </label>
                 <input
                   ref={dateInputRef}
@@ -369,26 +381,28 @@ export default function AppointmentSection({
                   className={`field__help${errors.date ? ' field__help--error' : ''}`}
                   aria-live="polite"
                 >
-                  {errors.date || ''}
+                  {getErrorText('date')}
                 </p>
               </div>
 
               <fieldset className="visit-fieldset">
-                <legend className="visit-fieldset__legend">Visit type</legend>
+                <legend className="visit-fieldset__legend">
+                  {t.appointment.visitTypeLegend}
+                </legend>
                 <div className="seg-group">
-                  {VISIT_TYPES.map((type) => {
-                    const inputId = `visit-${type.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+                  {VISIT_TYPE_KEYS.map((key) => {
+                    const inputId = `visit-${key}`;
                     return (
-                      <div className="seg-item" key={type}>
+                      <div className="seg-item" key={key}>
                         <input
                           type="radio"
                           id={inputId}
                           name="visitType"
-                          value={type}
-                          checked={formValues.visitType === type}
+                          value={key}
+                          checked={formValues.visitType === key}
                           onChange={(e) => handleFieldChange('visitType', e.target.value)}
                         />
-                        <label htmlFor={inputId}>{type}</label>
+                        <label htmlFor={inputId}>{t.appointment.visitTypes[key]}</label>
                       </div>
                     );
                   })}
@@ -398,16 +412,16 @@ export default function AppointmentSection({
 
             <div className="booking-form__actions">
               <button type="submit" className="btn">
-                Request appointment
+                {t.appointment.submitBtn}
               </button>
               <a
-                href={buildWhatsAppBookingUrl(formValues)}
+                href={buildWhatsAppBookingUrl(formValues, language)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn--whatsapp"
               >
                 <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-                <span>Book via WhatsApp</span>
+                <span>{t.appointment.whatsappBtn}</span>
               </a>
             </div>
           </form>
@@ -417,51 +431,54 @@ export default function AppointmentSection({
               <div className="booking-preview__head">
                 <CheckCircle2 size={20} strokeWidth={2} aria-hidden="true" />
                 <div>
-                  <h3>Illustrative appointment summary ready</h3>
-                  <p>
-                    Nothing was transmitted to a server: this demonstration validates locally and formats your WhatsApp request.
-                  </p>
+                  <h3>{t.appointment.previewHeading}</h3>
+                  <p>{t.appointment.previewBody}</p>
                 </div>
               </div>
 
               <dl className="booking-preview__list">
                 <div>
-                  <dt>Patient</dt>
+                  <dt>{t.appointment.previewPatient}</dt>
                   <dd>{submittedRecord.patientName}</dd>
                 </div>
                 <div>
-                  <dt>Contact phone</dt>
+                  <dt>{t.appointment.previewPhone}</dt>
                   <dd className="num">{submittedRecord.phone}</dd>
                 </div>
                 <div>
-                  <dt>Department</dt>
-                  <dd>{submittedRecord.departmentName}</dd>
+                  <dt>{t.appointment.previewDepartment}</dt>
+                  <dd>{resolveDepartmentLabel(submittedRecord.departmentId, language)}</dd>
                 </div>
                 <div>
-                  <dt>Specialist</dt>
-                  <dd>{submittedRecord.doctorName}</dd>
-                </div>
-                <div>
-                  <dt>Visit &amp; date</dt>
+                  <dt>{t.appointment.previewSpecialist}</dt>
                   <dd>
-                    {submittedRecord.visitType}, {formatReadableDate(submittedRecord.date)}
+                    {submittedDoctor
+                      ? submittedDoctor.name
+                      : t.appointment.previewFirstAvailable}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t.appointment.previewVisitDate}</dt>
+                  <dd>
+                    {t.appointment.visitTypes[submittedRecord.visitType]},{' '}
+                    {formatReadableDate(submittedRecord.date, language)}
                   </dd>
                 </div>
               </dl>
 
               <div className="booking-preview__actions">
                 <a
-                  href={submittedRecord.whatsappUrl}
+                  href={buildWhatsAppBookingUrl(submittedRecord, language)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn--whatsapp"
                 >
                   <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-                  <span>Send via WhatsApp</span>
+                  <span>{t.appointment.previewSendWhatsapp}</span>
                 </a>
                 <button type="button" className="btn btn--quiet" onClick={handleReset}>
                   <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
-                  <span>Clear demo form</span>
+                  <span>{t.appointment.previewClear}</span>
                 </button>
               </div>
             </div>

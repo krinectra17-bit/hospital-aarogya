@@ -1,6 +1,8 @@
-import { OVERVIEW_STATS } from '../data/hospitalData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function HospitalOverview() {
+  const { t, data } = useLanguage();
+
   return (
     <section
       id="about"
@@ -9,17 +11,13 @@ export default function HospitalOverview() {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="about-heading">
-            Coordinated clinical care built on transparent standards
-          </h2>
-          <p className="lead">
-            Aarogya Multispeciality Hospital is a fictional demonstration hospital showcasing how multidisciplinary outpatient consultations, inpatient critical care, and clear sample tariffs fit within one structured patient portal.
-          </p>
+          <h2 id="about-heading">{t.overview.title}</h2>
+          <p className="lead">{t.overview.lead}</p>
         </div>
 
-        <div className="stats-strip" aria-label="Illustrative hospital capacity figures">
-          {OVERVIEW_STATS.map((stat) => (
-            <div className="stats-strip__item" key={stat.unit}>
+        <div className="stats-strip" aria-label={t.overview.statsAria}>
+          {data.overviewStats.map((stat, idx) => (
+            <div className="stats-strip__item" key={idx}>
               <div className="stats-strip__figure">
                 <span className="stats-strip__num num">{stat.value}</span>
                 <span className="stats-strip__unit">{stat.unit}</span>

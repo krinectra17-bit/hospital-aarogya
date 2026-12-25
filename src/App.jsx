@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DEPARTMENTS } from './data/hospitalData';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import EmergencyStrip from './components/EmergencyStrip';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -28,29 +29,13 @@ function getInitialPage() {
   return 'home';
 }
 
-export default function App() {
-  const [activePage, setActivePage] = useState(getInitialPage);
-  const [rateLang, setRateLang] = useState('en');
+function HospitalShell({ activePage, setActivePage }) {
+  const { t } = useLanguage();
   const [selectedDepartmentId, setSelectedDepartmentId] = useState(DEPARTMENTS[0].id);
   const [selectedDoctorId, setSelectedDoctorId] = useState('');
   const [modalDoctorId, setModalDoctorId] = useState(null);
   const [focusTrigger, setFocusTrigger] = useState(0);
   const [pendingScrollId, setPendingScrollId] = useState(null);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setActivePage(getInitialPage());
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  useEffect(() => {
-    document.title =
-      activePage === 'rate-list'
-        ? 'Multilingual Rate List | Aarogya Multispeciality Hospital'
-        : 'Aarogya Multispeciality Hospital | Specialist Care, Diagnostics & Appointments';
-  }, [activePage]);
 
   useEffect(() => {
     if (activePage === 'home' && pendingScrollId) {
@@ -72,7 +57,7 @@ export default function App() {
       window.history.pushState({}, '', '/rate-list');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [setActivePage]);
 
   const navigate = useCallback(
     (target) => {
@@ -95,7 +80,7 @@ export default function App() {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
-    [activePage, openRateListPage]
+    [activePage, openRateListPage, setActivePage]
   );
 
   const jumpToBooking = useCallback(
@@ -118,13 +103,13 @@ export default function App() {
       const section = document.getElementById('appointment');
       section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
-    [activePage]
+    [activePage, setActivePage]
   );
 
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to main content
+        {t.skipLink}
       </a>
 
       <EmergencyStrip />
@@ -138,8 +123,6 @@ export default function App() {
       <main id="main">
         {activePage === 'rate-list' ? (
           <RateListPage
-            language={rateLang}
-            onLanguageChange={setRateLang}
             onBackHome={() => navigate({ route: '/', href: '#top' })}
             onBookService={(deptId) => jumpToBooking(deptId, '')}
           />
@@ -193,5 +176,23 @@ export default function App() {
         onBookDoctor={(deptId, docId) => jumpToBooking(deptId, docId)}
       />
     </>
+  );
+}
+
+export default function App() {
+  const [activePage, setActivePage] = useState(getInitialPage);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActivePage(getInitialPage());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  return (
+    <LanguageProvider activePage={activePage}>
+      <HospitalShell activePage={activePage} setActivePage={setActivePage} />
+    </LanguageProvider>
   );
 }

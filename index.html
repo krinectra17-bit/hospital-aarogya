@@ -12,11 +12,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
       document.documentElement.classList.add('js');
+      try {
+        var savedLang = window.localStorage.getItem('aarogya_lang');
+        if (savedLang === 'en' || savedLang === 'mr' || savedLang === 'hi') {
+          document.documentElement.lang = savedLang;
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>

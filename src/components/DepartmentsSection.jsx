@@ -9,8 +9,8 @@ import {
   Stethoscope,
   X,
 } from 'lucide-react';
-import { DEPARTMENTS, DOCTORS } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function DepartmentsSection({
   onBookDepartment,
@@ -19,10 +19,11 @@ export default function DepartmentsSection({
   const [modalDeptId, setModalDeptId] = useState(null);
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const { t, data } = useLanguage();
 
-  const modalDept = DEPARTMENTS.find((dept) => dept.id === modalDeptId) || null;
+  const modalDept = data.departments.find((dept) => dept.id === modalDeptId) || null;
   const leadDoctor = modalDept
-    ? DOCTORS.find((doc) => doc.id === modalDept.leadDoctorId)
+    ? data.doctors.find((doc) => doc.id === modalDept.leadDoctorId)
     : null;
   const modalImage = modalDept
     ? HOSPITAL_IMAGES[modalDept.imageKey] || HOSPITAL_IMAGES.cardiology
@@ -56,14 +57,12 @@ export default function DepartmentsSection({
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="departments-heading">All Clinical Departments</h2>
-          <p className="lead">
-            Explore all eight clinical departments with integrated OPD days, morning and evening consultation timings, campus wing locations, consultant qualifications, and direct appointment booking.
-          </p>
+          <h2 id="departments-heading">{t.departments.title}</h2>
+          <p className="lead">{t.departments.lead}</p>
         </div>
 
         <div className="dept-all-grid">
-          {DEPARTMENTS.map((dept) => (
+          {data.departments.map((dept) => (
             <article
               key={dept.id}
               id={`dept-${dept.id}`}
@@ -79,7 +78,7 @@ export default function DepartmentsSection({
               <p className="dept-card__summary">{dept.summary}</p>
 
               <div className="dept-card__services">
-                <h4>Key treatments &amp; services</h4>
+                <h4>{t.departments.keyServicesHeading}</h4>
                 <ul>
                   {dept.conditions.slice(0, 3).map((item) => (
                     <li key={item}>{item}</li>
@@ -91,26 +90,28 @@ export default function DepartmentsSection({
                 <div className="dept-card__schedule-row">
                   <dt>
                     <Stethoscope size={13} strokeWidth={1.9} aria-hidden="true" />
-                    <span>Doctors</span>
+                    <span>{t.departments.doctorsLabel}</span>
                   </dt>
                   <dd>{dept.doctorAvailability}</dd>
                 </div>
                 <div className="dept-card__schedule-row">
                   <dt>
                     <GraduationCap size={13} strokeWidth={1.9} aria-hidden="true" />
-                    <span>Qualifications</span>
+                    <span>{t.departments.qualificationsLabel}</span>
                   </dt>
                   <dd>{dept.doctorQualifications}</dd>
                 </div>
                 <div className="dept-card__schedule-row">
                   <dt>
                     <Clock size={13} strokeWidth={1.9} aria-hidden="true" />
-                    <span>OPD ({dept.opdDays})</span>
+                    <span>
+                      {t.departments.opdPrefix} ({dept.opdDays})
+                    </span>
                   </dt>
                   <dd className="num">
-                    Morning: {dept.opdMorning}
+                    {t.departments.morningLabel}: {dept.opdMorning}
                     <br />
-                    Evening: {dept.opdEvening}
+                    {t.departments.eveningLabel}: {dept.opdEvening}
                   </dd>
                 </div>
               </dl>
@@ -122,7 +123,7 @@ export default function DepartmentsSection({
                   onClick={() => setModalDeptId(dept.id)}
                 >
                   <Eye size={16} strokeWidth={2} aria-hidden="true" />
-                  <span>View Details</span>
+                  <span>{t.departments.viewDetails}</span>
                 </button>
                 <button
                   type="button"
@@ -135,7 +136,7 @@ export default function DepartmentsSection({
                   }
                 >
                   <CalendarPlus size={15} strokeWidth={2} aria-hidden="true" />
-                  <span>Book OPD</span>
+                  <span>{t.departments.bookOpd}</span>
                 </button>
               </div>
             </article>
@@ -147,7 +148,7 @@ export default function DepartmentsSection({
         ref={dialogRef}
         className="doctor-dialog dept-dialog"
         aria-labelledby={modalDept ? 'dept-dialog-title' : undefined}
-        aria-label={modalDept ? undefined : 'Department clinical details'}
+        aria-label={modalDept ? undefined : t.departments.modalAriaFallback}
         aria-modal="true"
         onClick={handleBackdropClick}
         onCancel={(event) => {
@@ -158,14 +159,12 @@ export default function DepartmentsSection({
         {modalDept && modalImage && (
           <div className="doctor-dialog__surface">
             <div className="doctor-dialog__top">
-              <p className="doctor-dialog__demo-tag">
-                Clinical Department &amp; OPD Schedule (Illustrative Demo)
-              </p>
+              <p className="doctor-dialog__demo-tag">{t.departments.modalDemoTag}</p>
               <button
                 ref={closeButtonRef}
                 type="button"
                 className="dialog-close"
-                aria-label="Close department details"
+                aria-label={t.departments.closeModalAria}
                 onClick={() => setModalDeptId(null)}
               >
                 <X size={20} strokeWidth={2} aria-hidden="true" />
@@ -193,7 +192,7 @@ export default function DepartmentsSection({
 
             <div className="dept-panel__lists">
               <div>
-                <h4>Treatments &amp; services</h4>
+                <h4>{t.departments.modalTreatmentsHeading}</h4>
                 <ul>
                   {modalDept.conditions.map((item) => (
                     <li key={item}>{item}</li>
@@ -201,7 +200,7 @@ export default function DepartmentsSection({
                 </ul>
               </div>
               <div>
-                <h4>Dedicated diagnostic &amp; facility support</h4>
+                <h4>{t.departments.modalDiagnosticsHeading}</h4>
                 <ul>
                   {modalDept.diagnostics.map((item) => (
                     <li key={item}>{item}</li>
@@ -212,23 +211,23 @@ export default function DepartmentsSection({
 
             <dl className="doctor-dialog__meta">
               <div>
-                <dt>Available Doctors (Demo)</dt>
+                <dt>{t.departments.modalAvailableDoctors}</dt>
                 <dd>{modalDept.doctorAvailability}</dd>
               </div>
               <div>
-                <dt>Consultant Qualifications</dt>
+                <dt>{t.departments.modalConsultantQual}</dt>
                 <dd>{modalDept.doctorQualifications}</dd>
               </div>
               <div>
-                <dt>OPD Days &amp; Morning Timings</dt>
+                <dt>{t.departments.modalOpdDaysMorning}</dt>
                 <dd className="num">
-                  {modalDept.opdDays} | Morning: {modalDept.opdMorning}
+                  {modalDept.opdDays} | {t.departments.morningLabel}: {modalDept.opdMorning}
                 </dd>
               </div>
               <div>
-                <dt>Evening OPD &amp; Campus Location</dt>
+                <dt>{t.departments.modalEveningLocation}</dt>
                 <dd className="num">
-                  Evening: {modalDept.opdEvening} | {modalDept.wing}
+                  {t.departments.eveningLabel}: {modalDept.opdEvening} | {modalDept.wing}
                 </dd>
               </div>
             </dl>
@@ -245,7 +244,9 @@ export default function DepartmentsSection({
                   }}
                 >
                   <Stethoscope size={17} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{leadDoctor.name} Profile</span>
+                  <span>
+                    {leadDoctor.name} {t.departments.modalDoctorProfileSuffix}
+                  </span>
                   <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
                 </button>
               )}
@@ -260,7 +261,7 @@ export default function DepartmentsSection({
                 }}
               >
                 <CalendarPlus size={17} strokeWidth={2} aria-hidden="true" />
-                <span>Book OPD</span>
+                <span>{t.departments.bookOpd}</span>
               </button>
             </div>
           </div>

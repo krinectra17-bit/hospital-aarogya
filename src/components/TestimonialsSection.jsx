@@ -1,7 +1,9 @@
 import { FileText } from 'lucide-react';
-import { DEMO_TESTIMONIALS } from '../data/hospitalData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function TestimonialsSection() {
+  const { t, data } = useLanguage();
+
   return (
     <section
       id="testimonials"
@@ -10,23 +12,17 @@ export default function TestimonialsSection() {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="testimonials-heading">
-            Illustrative patient experience notes
-          </h2>
-          <p className="lead">
-            Sample feedback entries created exclusively for interface layout demonstration. These do not represent real clinical outcomes or verified patient reviews.
-          </p>
+          <h2 id="testimonials-heading">{t.testimonials.title}</h2>
+          <p className="lead">{t.testimonials.lead}</p>
         </div>
 
         <div className="demo-disclosure-bar" role="note">
           <FileText size={18} strokeWidth={2} aria-hidden="true" />
-          <p>
-            Illustrative demo content: Aarogya Multispeciality Hospital is a fictional demo brand, and all quotes below are placeholder examples.
-          </p>
+          <p>{t.testimonials.disclosure}</p>
         </div>
 
         <div className="quotes-grid">
-          {DEMO_TESTIMONIALS.map((entry) => (
+          {data.testimonials.map((entry) => (
             <figure className="quote-item" key={entry.id}>
               <blockquote>
                 <p>{entry.quote}</p>

@@ -1,8 +1,9 @@
-import { INFRASTRUCTURE_HIGHLIGHTS } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function InfrastructureSection() {
-  const [leadFacility, ...secondaryFacilities] = INFRASTRUCTURE_HIGHLIGHTS;
+  const { t, data } = useLanguage();
+  const [leadFacility, ...secondaryFacilities] = data.infrastructure;
   const leadImage = HOSPITAL_IMAGES[leadFacility.imageKey];
 
   return (
@@ -13,10 +14,8 @@ export default function InfrastructureSection() {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="facilities-heading">Hospital facilities and clinical infrastructure</h2>
-          <p className="lead">
-            Purpose-built clinical blocks engineered for infection control, acoustic calm, and rapid cross-departmental transfers.
-          </p>
+          <h2 id="facilities-heading">{t.infrastructure.title}</h2>
+          <p className="lead">{t.infrastructure.lead}</p>
         </div>
 
         <article className="infra-lead">

@@ -1,18 +1,18 @@
 import { CalendarCheck, PhoneCall } from 'lucide-react';
-import { HOSPITAL_INFO } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function HeroSection({ onJumpToBooking }) {
   const heroImage = HOSPITAL_IMAGES.hero;
+  const { t, data } = useLanguage();
+  const hospitalInfo = data.hospitalInfo;
 
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__content">
-          <h1 id="hero-title">Specialist care built around your recovery.</h1>
-          <p className="lead hero__lead">
-            Eight clinical departments, transparent tariffs, and specialist consultations in one campus.
-          </p>
+          <h1 id="hero-title">{t.hero.title}</h1>
+          <p className="lead hero__lead">{t.hero.lead}</p>
 
           <div className="hero__actions">
             <a
@@ -24,10 +24,10 @@ export default function HeroSection({ onJumpToBooking }) {
               }}
             >
               <CalendarCheck size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Book an appointment</span>
+              <span>{t.hero.bookCta}</span>
             </a>
             <a href="#departments" className="btn btn--quiet">
-              Explore departments
+              {t.hero.exploreCta}
             </a>
           </div>
 
@@ -35,15 +35,13 @@ export default function HeroSection({ onJumpToBooking }) {
             <div className="hero__meta-item">
               <PhoneCall size={18} strokeWidth={1.8} aria-hidden="true" />
               <div>
-                <span className="hero__meta-label">24/7 Emergency &amp; Appointment Desk (Demo)</span>
-                <a className="hero__meta-link num" href={HOSPITAL_INFO.phones.appointmentsHref}>
-                  {HOSPITAL_INFO.phones.appointmentsDisplay}
+                <span className="hero__meta-label">{t.hero.deskLabel}</span>
+                <a className="hero__meta-link num" href={hospitalInfo.phones.appointmentsHref}>
+                  {hospitalInfo.phones.appointmentsDisplay}
                 </a>
               </div>
             </div>
-            <p className="hero__demo-note">
-              {HOSPITAL_INFO.demoBanner}
-            </p>
+            <p className="hero__demo-note">{hospitalInfo.demoBanner}</p>
           </div>
         </div>
 
@@ -52,13 +50,11 @@ export default function HeroSection({ onJumpToBooking }) {
             src={heroImage.src}
             width={heroImage.width}
             height={heroImage.height}
-            alt="Sunlit main atrium and specialist reception hall at Aarogya Multispeciality Hospital"
+            alt={t.hero.imgAlt}
             fetchPriority="high"
             decoding="sync"
           />
-          <figcaption className="hero__caption">
-            Main Atrium &amp; Specialist Outpatient Reception (Illustrative campus visual)
-          </figcaption>
+          <figcaption className="hero__caption">{t.hero.caption}</figcaption>
         </figure>
       </div>
     </section>

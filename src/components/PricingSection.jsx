@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { ArrowUpRight, Info } from 'lucide-react';
-import { PRICING_CATEGORIES } from '../data/hospitalData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function PricingSection({ onJumpToBooking, onOpenRateList }) {
-  const [activeCategoryId, setActiveCategoryId] = useState(PRICING_CATEGORIES[0].id);
+  const { t, data } = useLanguage();
+  const categories = data.pricingCategories;
+  const [activeCategoryId, setActiveCategoryId] = useState(categories[0].id);
 
   const activeCategory =
-    PRICING_CATEGORIES.find((cat) => cat.id === activeCategoryId) || PRICING_CATEGORIES[0];
+    categories.find((cat) => cat.id === activeCategoryId) || categories[0];
 
   return (
     <section
@@ -16,19 +18,15 @@ export default function PricingSection({ onJumpToBooking, onOpenRateList }) {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="pricing-heading">
-            Transparent sample tariff and consultation charges
-          </h2>
-          <p className="lead">
-            Review standard outpatient, imaging, and preventive health check charges before scheduling your visit, or inspect our full Multilingual Rate List.
-          </p>
+          <h2 id="pricing-heading">{t.pricing.title}</h2>
+          <p className="lead">{t.pricing.lead}</p>
         </div>
 
         <div className="pricing-notice" role="note">
           <Info size={18} strokeWidth={2} aria-hidden="true" />
           <div>
             <p>
-              <strong>ILLUSTRATIVE DEMO PRICE – NOT ACTUAL HOSPITAL RATES.</strong> Sample charges shown for website demonstration only. Actual hospital estimates depend on physician evaluation, consumables, and inpatient ward selection.
+              <strong>{t.pricing.noticeStrong}</strong> {t.pricing.noticeBody}
             </p>
           </div>
         </div>
@@ -37,9 +35,9 @@ export default function PricingSection({ onJumpToBooking, onOpenRateList }) {
           <div
             className="pricing-tabs"
             role="tablist"
-            aria-label="Sample tariff categories"
+            aria-label={t.pricing.tabsAria}
           >
-            {PRICING_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = category.id === activeCategory.id;
               return (
                 <button
@@ -63,7 +61,7 @@ export default function PricingSection({ onJumpToBooking, onOpenRateList }) {
             className="btn btn--ice"
             onClick={onOpenRateList}
           >
-            <span>Rate List (EN / मराठी / हिंदी)</span>
+            <span>{t.pricing.rateListCta}</span>
             <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
@@ -77,34 +75,32 @@ export default function PricingSection({ onJumpToBooking, onOpenRateList }) {
           <table className="tariff-table">
             <thead>
               <tr>
-                <th scope="col">Service or consultation</th>
-                <th scope="col">Department</th>
-                <th scope="col">Scope included</th>
-                <th scope="col" className="num">Sample charge (Demo)</th>
-                <th scope="col">Action</th>
+                <th scope="col">{t.pricing.colService}</th>
+                <th scope="col">{t.pricing.colDepartment}</th>
+                <th scope="col">{t.pricing.colIncludes}</th>
+                <th scope="col" className="num">{t.pricing.colCharge}</th>
+                <th scope="col">{t.pricing.colAction}</th>
               </tr>
             </thead>
             <tbody>
-              {activeCategory.rows.map((row) => (
-                <tr key={row.service}>
-                  <td data-label="Service">
+              {activeCategory.rows.map((row, idx) => (
+                <tr key={idx}>
+                  <td data-label={t.pricing.mobileLabelService}>
                     <strong>{row.service}</strong>
                   </td>
-                  <td data-label="Department">{row.department}</td>
-                  <td data-label="Scope included">{row.includes}</td>
-                  <td data-label="Sample charge" className="num tariff-table__price">
+                  <td data-label={t.pricing.mobileLabelDept}>{row.department}</td>
+                  <td data-label={t.pricing.mobileLabelIncludes}>{row.includes}</td>
+                  <td data-label={t.pricing.mobileLabelCharge} className="num tariff-table__price">
                     <div>{row.charge}</div>
-                    <span className="demo-rate-label">
-                      ILLUSTRATIVE DEMO PRICE – NOT ACTUAL HOSPITAL RATES.
-                    </span>
+                    <span className="demo-rate-label">{t.pricing.demoRateLabel}</span>
                   </td>
-                  <td data-label="Action">
+                  <td data-label={t.pricing.mobileLabelAction}>
                     <button
                       type="button"
                       className="table-action-link"
                       onClick={onJumpToBooking}
                     >
-                      Request slot
+                      {t.pricing.requestSlot}
                     </button>
                   </td>
                 </tr>

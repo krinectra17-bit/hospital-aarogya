@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { HOSPITAL_INFO, NAV_LINKS } from '../data/hospitalData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Header({
   activePage,
@@ -9,6 +9,8 @@ export default function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
+  const { language, setLanguage, languages, t, data } = useLanguage();
+  const phones = data.hospitalInfo.phones;
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 78rem)');
@@ -59,7 +61,7 @@ export default function Header({
         <a
           className="brand-mark"
           href="#top"
-          aria-label="Aarogya Multispeciality Hospital home"
+          aria-label={t.brand.homeAriaLabel}
           onClick={(event) =>
             handleNavClick(event, { route: '/', href: '#top' })
           }
@@ -76,18 +78,18 @@ export default function Header({
             </svg>
           </span>
           <span className="brand-mark__text">
-            <span className="brand-mark__name">{HOSPITAL_INFO.shortName}</span>
-            <span className="brand-mark__sub">Multispeciality Hospital</span>
+            <span className="brand-mark__name">{t.brand.shortName}</span>
+            <span className="brand-mark__sub">{t.brand.subTitle}</span>
           </span>
         </a>
 
-        <nav className="primary-nav" aria-label="Primary navigation">
+        <nav className="primary-nav" aria-label={t.header.primaryNavAria}>
           <ul className="primary-nav__list">
-            {NAV_LINKS.map((item) => {
+            {t.nav.map((item) => {
               const isRateActive =
                 activePage === 'rate-list' && item.route === '/rate-list';
               return (
-                <li key={item.label}>
+                <li key={item.id}>
                   <a
                     className={`primary-nav__link${isRateActive ? ' is-current' : ''}`}
                     href={item.route === '/rate-list' ? '/rate-list' : item.href}
@@ -103,13 +105,42 @@ export default function Header({
         </nav>
 
         <div className="site-header__actions">
+          <div
+            className="global-lang-switcher"
+            role="group"
+            aria-label={t.langSwitcher.groupLabel}
+          >
+            {languages.map((lang, idx) => {
+              const isActive = language === lang.id;
+              return (
+                <Fragment key={lang.id}>
+                  {idx > 0 && (
+                    <span className="global-lang-sep" aria-hidden="true">
+                      |
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    data-lang={lang.id}
+                    aria-label={lang.label}
+                    aria-pressed={isActive}
+                    className={`global-lang-btn${isActive ? ' is-active' : ''}`}
+                    onClick={() => setLanguage(lang.id)}
+                  >
+                    {lang.shortLabel}
+                  </button>
+                </Fragment>
+              );
+            })}
+          </div>
+
           <a
             className="header-phone"
-            href={HOSPITAL_INFO.phones.emergencyHref}
-            aria-label={`Call emergency triage desk ${HOSPITAL_INFO.phones.emergencyDisplay}`}
+            href={phones.emergencyHref}
+            aria-label={`${t.header.callEmergencyPrefix} ${phones.emergencyDisplay}`}
           >
             <Phone size={16} strokeWidth={2} aria-hidden="true" />
-            <span>{HOSPITAL_INFO.phones.emergencyDisplay}</span>
+            <span>{phones.emergencyDisplay}</span>
           </a>
 
           <a
@@ -117,7 +148,7 @@ export default function Header({
             href="#appointment"
             onClick={handleBookClick}
           >
-            Book appointment
+            {t.header.bookAppointment}
           </a>
 
           <button
@@ -126,7 +157,7 @@ export default function Header({
             className="menu-toggle"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={menuOpen ? t.header.closeMenu : t.header.openMenu}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             {menuOpen ? (
@@ -144,13 +175,13 @@ export default function Header({
         aria-hidden={!menuOpen}
       >
         <div className="container mobile-drawer__inner">
-          <nav aria-label="Mobile navigation">
+          <nav aria-label={t.header.mobileNavAria}>
             <ul className="mobile-drawer__list">
-              {NAV_LINKS.map((item) => {
+              {t.nav.map((item) => {
                 const isRateActive =
                   activePage === 'rate-list' && item.route === '/rate-list';
                 return (
-                  <li key={item.label}>
+                  <li key={item.id}>
                     <a
                       className={`mobile-drawer__link${isRateActive ? ' is-current' : ''}`}
                       href={item.route === '/rate-list' ? '/rate-list' : item.href}
@@ -169,11 +200,13 @@ export default function Header({
           <div className="mobile-drawer__footer">
             <a
               className="btn btn--quiet"
-              href={HOSPITAL_INFO.phones.emergencyHref}
+              href={phones.emergencyHref}
               tabIndex={menuOpen ? undefined : -1}
             >
               <Phone size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Emergency {HOSPITAL_INFO.phones.emergencyDisplay}</span>
+              <span>
+                {t.header.emergencyShort} {phones.emergencyDisplay}
+              </span>
             </a>
             <a
               className="btn"
@@ -181,7 +214,7 @@ export default function Header({
               tabIndex={menuOpen ? undefined : -1}
               onClick={handleBookClick}
             >
-              Book appointment
+              {t.header.bookAppointment}
             </a>
           </div>
         </div>

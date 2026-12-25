@@ -1,4 +1,18 @@
-import { DEPARTMENTS, DOCTORS, HOSPITAL_INFO } from '../data/hospitalData.js';
+import { DEPARTMENTS, HOSPITAL_INFO } from '../data/hospitalData.js';
+import { getClinicalData } from '../i18n/clinicalData.js';
+import { UI_TEXT } from '../i18n/ui.js';
+
+const VALID_DEPARTMENT_IDS = new Set([
+  ...DEPARTMENTS.map((dept) => dept.id),
+  'oncology',
+  'emergency',
+]);
+
+const LOCALE_BY_LANG = {
+  en: 'en-IN',
+  mr: 'mr-IN',
+  hi: 'hi-IN',
+};
 
 export function getTodayIsoDate() {
   const now = new Date();
@@ -8,12 +22,12 @@ export function getTodayIsoDate() {
   return `${year}-${month}-${day}`;
 }
 
-export function formatReadableDate(isoDate) {
+export function formatReadableDate(isoDate, language = 'en') {
   if (!isoDate) return '';
   const [year, month, day] = isoDate.split('-').map(Number);
   if (!year || !month || !day) return isoDate;
   const dateObj = new Date(year, month - 1, day);
-  return dateObj.toLocaleDateString('en-IN', {
+  return dateObj.toLocaleDateString(LOCALE_BY_LANG[language] || 'en-IN', {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -27,42 +41,41 @@ export function validateAppointmentField(field, value, todayIso = getTodayIsoDat
   switch (field) {
     case 'patientName': {
       if (!trimmed) {
-        return 'Enter the patient’s full name so our front desk can prepare the visit summary.';
+        return 'patientNameRequired';
       }
       if (trimmed.length < 2) {
-        return 'Patient name must be at least two characters.';
+        return 'patientNameMinLength';
       }
-      if (!/^[\p{L}\s.'-]+$/u.test(trimmed)) {
-        return 'Use letters, spaces, full stops, or apostrophes in the patient name.';
+      if (!/^[\p{L}\p{M}\s.'-]+$/u.test(trimmed)) {
+        return 'patientNameInvalidChars';
       }
       return '';
     }
 
     case 'phone': {
       if (!trimmed) {
-        return 'Enter a contact phone number for appointment coordination.';
+        return 'phoneRequired';
       }
       const digits = trimmed.replace(/\D/g, '');
       if (digits.length < 10 || digits.length > 15) {
-        return 'Enter a valid 10 to 15 digit phone number, including area or country code.';
+        return 'phoneInvalid';
       }
       return '';
     }
 
     case 'departmentId': {
       if (!trimmed) {
-        return 'Choose a clinical department for this consultation.';
+        return 'departmentRequired';
       }
-      const valid = DEPARTMENTS.some((dept) => dept.id === trimmed);
-      return valid ? '' : 'Select one of the listed hospital departments.';
+      return VALID_DEPARTMENT_IDS.has(trimmed) ? '' : 'departmentInvalid';
     }
 
     case 'date': {
       if (!trimmed) {
-        return 'Select a preferred consultation date.';
+        return 'dateRequired';
       }
       if (trimmed < todayIso) {
-        return 'Choose today or an upcoming calendar date.';
+        return 'datePast';
       }
       return '';
     }
@@ -85,27 +98,47 @@ export function validateAppointmentForm(values) {
   return { errors, isValid: !hasErrors };
 }
 
-export function buildWhatsAppBookingUrl(details) {
-  const department = DEPARTMENTS.find((d) => d.id === details.departmentId);
-  const doctor = DOCTORS.find((doc) => doc.id === details.doctorId);
+export function resolveDepartmentLabel(departmentId, language = 'en') {
+  const ui = UI_TEXT[language] || UI_TEXT.en;
+  const clinical = getClinicalData(language);
+  const dept = clinical.departments.find((d) => d.id === departmentId);
+  if (dept) return dept.name;
+  if (departmentId === 'oncology') return ui.appointment.oncologyOption;
+  if (departmentId === 'emergency') return ui.appointment.emergencyOption;
+  return ui.appointment.whatsapp.generalInquiryDept;
+}
+
+export function buildWhatsAppBookingUrl(details, language = 'en') {
+  const ui = UI_TEXT[language] || UI_TEXT.en;
+  const clinical = getClinicalData(language);
+  const wa = ui.appointment.whatsapp;
+
+  const deptLabel = resolveDepartmentLabel(details.departmentId, language);
+  const doctor = clinical.doctors.find((doc) => doc.id === details.doctorId);
+  const visitLabel =
+    ui.appointment.visitTypes[details.visitType] ||
+    details.visitType ||
+    wa.defaultVisitType;
 
   const lines = [
-    `Hello ${HOSPITAL_INFO.name} Appointment Desk (Demo Inquiry),`,
-    `Patient Name: ${details.patientName.trim()}`,
-    `Phone: ${details.phone.trim()}`,
-    `Department: ${department ? department.name : 'General Inquiry'}`,
-    `Preferred Specialist: ${doctor ? doctor.name : 'First available specialist'}`,
-    `Visit Type: ${details.visitType || 'Outpatient Consultation'}`,
-    `Preferred Date: ${formatReadableDate(details.date)}`,
+    wa.bookingGreeting,
+    `${wa.patientName}: ${String(details.patientName || '').trim()}`,
+    `${wa.phone}: ${String(details.phone || '').trim()}`,
+    `${wa.department}: ${deptLabel}`,
+    `${wa.specialist}: ${doctor ? doctor.name : wa.firstAvailableDoctor}`,
+    `${wa.visitType}: ${visitLabel}`,
+    `${wa.date}: ${formatReadableDate(details.date, language)}`,
   ];
 
   const encoded = encodeURIComponent(lines.join('\n'));
   return `https://wa.me/${HOSPITAL_INFO.phones.whatsappNumber}?text=${encoded}`;
 }
 
-export function buildWhatsAppGeneralUrl(topic = '') {
+export function buildWhatsAppGeneralUrl(topic = '', language = 'en') {
+  const ui = UI_TEXT[language] || UI_TEXT.en;
+  const wa = ui.appointment.whatsapp;
   const text = topic
-    ? `Hello ${HOSPITAL_INFO.name} Desk (Demo Inquiry), I would like information regarding ${topic}.`
-    : `Hello ${HOSPITAL_INFO.name} Desk (Demo Inquiry), I would like assistance with an outpatient consultation.`;
+    ? wa.generalWithTopic.replace('{topic}', topic)
+    : wa.generalDefault;
   return `https://wa.me/${HOSPITAL_INFO.phones.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

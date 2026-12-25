@@ -1,16 +1,12 @@
-import { ArrowLeft, CalendarPlus, Info } from 'lucide-react';
+import { ArrowLeft, CalendarPlus, Globe, Info } from 'lucide-react';
 import {
-  LANGUAGES,
   MULTILINGUAL_RATE_CATEGORIES,
   RATE_LIST_UI,
 } from '../data/multilingualData';
+import { useLanguage } from '../i18n/LanguageContext';
 
-export default function RateListPage({
-  language,
-  onLanguageChange,
-  onBackHome,
-  onBookService,
-}) {
+export default function RateListPage({ onBackHome, onBookService }) {
+  const { language, t } = useLanguage();
   const ui = RATE_LIST_UI[language] || RATE_LIST_UI.en;
 
   return (
@@ -27,27 +23,9 @@ export default function RateListPage({
               <span>{ui.backHome}</span>
             </button>
 
-            <div
-              className="lang-tabs"
-              role="tablist"
-              aria-label="Rate list language selection"
-            >
-              {LANGUAGES.map((lang) => {
-                const isActive = language === lang.id;
-                return (
-                  <button
-                    key={lang.id}
-                    type="button"
-                    role="tab"
-                    id={`rate-lang-tab-${lang.id}`}
-                    aria-selected={isActive}
-                    className={`lang-tab${isActive ? ' is-active' : ''}`}
-                    onClick={() => onLanguageChange(lang.id)}
-                  >
-                    {lang.label}
-                  </button>
-                );
-              })}
+            <div className="lang-sync-note" role="status">
+              <Globe size={14} strokeWidth={2} aria-hidden="true" />
+              <span>{t.patientInfo.activeLangNote}</span>
             </div>
           </div>
 

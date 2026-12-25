@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react';
 import { BadgeCheck, CalendarPlus, Clock, UserRound } from 'lucide-react';
-import { DOCTORS } from '../data/hospitalData';
 import { HOSPITAL_IMAGES } from '../data/hospitalImages';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
   const [filterDept, setFilterDept] = useState('all');
+  const { t, data } = useLanguage();
+  const doctors = data.doctors;
 
   const specialistDepartments = useMemo(() => {
     const seen = new Map();
-    for (const doc of DOCTORS) {
+    for (const doc of doctors) {
       if (!seen.has(doc.departmentId)) {
         seen.set(doc.departmentId, {
           id: doc.departmentId,
@@ -17,12 +19,12 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
       }
     }
     return [...seen.values()];
-  }, []);
+  }, [doctors]);
 
   const filteredDoctors = useMemo(() => {
-    if (filterDept === 'all') return DOCTORS;
-    return DOCTORS.filter((doc) => doc.departmentId === filterDept);
-  }, [filterDept]);
+    if (filterDept === 'all') return doctors;
+    return doctors.filter((doc) => doc.departmentId === filterDept);
+  }, [doctors, filterDept]);
 
   return (
     <section
@@ -32,20 +34,18 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
     >
       <div className="container">
         <div className="split-header">
-          <h2 id="doctors-heading">Doctor directory and clinical leads</h2>
-          <p className="lead">
-            Illustrative specialist profiles created solely for website demonstration. Filter by department or open any clinician’s full schedule, focus areas, and sample registration placeholder.
-          </p>
+          <h2 id="doctors-heading">{t.doctors.title}</h2>
+          <p className="lead">{t.doctors.lead}</p>
         </div>
 
-        <div className="doctor-filters" role="group" aria-label="Filter specialists by department">
+        <div className="doctor-filters" role="group" aria-label={t.doctors.filterGroupAria}>
           <button
             type="button"
             className={`filter-pill${filterDept === 'all' ? ' is-active' : ''}`}
             aria-pressed={filterDept === 'all'}
             onClick={() => setFilterDept('all')}
           >
-            All departments
+            {t.doctors.allDepartmentsFilter}
           </button>
           {specialistDepartments.map((dept) => (
             <button
@@ -87,12 +87,16 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
                 <div className="doctor-profile__body">
                   <p className="doctor-profile__reg">
                     <BadgeCheck size={15} strokeWidth={1.8} aria-hidden="true" />
-                    <span>Sample Reg. No.: {doctor.sampleRegNumber}</span>
+                    <span>
+                      {t.doctors.regNoPrefix} {doctor.sampleRegNumber}
+                    </span>
                   </p>
 
                   <p className="doctor-profile__opd">
                     <Clock size={15} strokeWidth={1.8} aria-hidden="true" />
-                    <span>OPD: {doctor.opdSchedule}</span>
+                    <span>
+                      {t.doctors.opdPrefix} {doctor.opdSchedule} · {doctor.experience}
+                    </span>
                   </p>
 
                   <div className="doctor-profile__actions">
@@ -102,7 +106,7 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
                       onClick={() => onOpenDoctor(doctor.id)}
                     >
                       <UserRound size={16} strokeWidth={1.8} aria-hidden="true" />
-                      <span>View profile</span>
+                      <span>{t.doctors.viewProfile}</span>
                     </button>
                     <button
                       type="button"
@@ -110,7 +114,7 @@ export default function DoctorsSection({ onOpenDoctor, onSelectForBooking }) {
                       onClick={() => onSelectForBooking(doctor.departmentId, doctor.id)}
                     >
                       <CalendarPlus size={16} strokeWidth={1.8} aria-hidden="true" />
-                      <span>Book slot</span>
+                      <span>{t.doctors.bookSlot}</span>
                     </button>
                   </div>
                 </div>

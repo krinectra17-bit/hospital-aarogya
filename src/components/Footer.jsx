@@ -1,7 +1,10 @@
-import { DEPARTMENTS, HOSPITAL_INFO } from '../data/hospitalData';
 import { buildWhatsAppGeneralUrl } from '../utils/booking';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer({ onNavigate }) {
+  const { language, t, data } = useLanguage();
+  const { departments, hospitalInfo } = data;
+
   const handleDeptJump = (event, deptId) => {
     event.preventDefault();
     onNavigate({ route: '/', href: `#dept-${deptId}` });
@@ -34,21 +37,19 @@ export default function Footer({ onNavigate }) {
                 </svg>
               </span>
               <span className="brand-mark__text">
-                <span className="brand-mark__name">{HOSPITAL_INFO.shortName}</span>
-                <span className="brand-mark__sub">Multispeciality Hospital</span>
+                <span className="brand-mark__name">{t.brand.shortName}</span>
+                <span className="brand-mark__sub">{t.brand.subTitle}</span>
               </span>
             </a>
 
-            <p className="site-footer__summary">
-              Fictional multispeciality hospital demonstration website. All clinical profiles, qualifications, sample registration placeholders, sample charges, telephone numbers, and campus details are illustrative placeholders created for showcase use.
-            </p>
+            <p className="site-footer__summary">{t.footer.summary}</p>
           </div>
 
           <div className="site-footer__cols">
             <div className="footer-col">
-              <h3>Clinical departments</h3>
+              <h3>{t.footer.colDeptsTitle}</h3>
               <ul>
-                {DEPARTMENTS.map((dept) => (
+                {departments.map((dept) => (
                   <li key={dept.id}>
                     <a
                       href={`#dept-${dept.id}`}
@@ -62,14 +63,14 @@ export default function Footer({ onNavigate }) {
             </div>
 
             <div className="footer-col">
-              <h3>Patient guide &amp; tariffs</h3>
+              <h3>{t.footer.colGuideTitle}</h3>
               <ul>
                 <li>
                   <a
                     href="/rate-list"
                     onClick={(event) => handleLink(event, { route: '/rate-list', href: '#rate-list' })}
                   >
-                    Multilingual Rate List (EN / MR / HI)
+                    {t.footer.linkRateList}
                   </a>
                 </li>
                 <li>
@@ -77,7 +78,7 @@ export default function Footer({ onNavigate }) {
                     href="#departments"
                     onClick={(event) => handleLink(event, { route: '/', href: '#departments' })}
                   >
-                    Departments &amp; OPD Timings
+                    {t.footer.linkDeptOpd}
                   </a>
                 </li>
                 <li>
@@ -85,7 +86,7 @@ export default function Footer({ onNavigate }) {
                     href="#appointment"
                     onClick={(event) => handleLink(event, { route: '/', href: '#appointment' })}
                   >
-                    Book an appointment
+                    {t.footer.linkBook}
                   </a>
                 </li>
                 <li>
@@ -93,7 +94,7 @@ export default function Footer({ onNavigate }) {
                     href="#doctors"
                     onClick={(event) => handleLink(event, { route: '/', href: '#doctors' })}
                   >
-                    Doctor directory
+                    {t.footer.linkDoctors}
                   </a>
                 </li>
                 <li>
@@ -101,7 +102,7 @@ export default function Footer({ onNavigate }) {
                     href="#hospital-registration"
                     onClick={(event) => handleLink(event, { route: '/', href: '#hospital-registration' })}
                   >
-                    Registration placeholder
+                    {t.footer.linkRegistration}
                   </a>
                 </li>
                 <li>
@@ -109,37 +110,37 @@ export default function Footer({ onNavigate }) {
                     href="#transparent-billing"
                     onClick={(event) => handleLink(event, { route: '/', href: '#transparent-billing' })}
                   >
-                    Transparent billing &amp; FAQs
+                    {t.footer.linkBilling}
                   </a>
                 </li>
               </ul>
             </div>
 
             <div className="footer-col">
-              <h3>Demo contact lines</h3>
+              <h3>{t.footer.colContactTitle}</h3>
               <ul>
                 <li>
-                  <a href={HOSPITAL_INFO.phones.emergencyHref} className="num">
-                    24×7 Emergency: {HOSPITAL_INFO.phones.emergencyDisplay}
+                  <a href={hospitalInfo.phones.emergencyHref} className="num">
+                    {t.footer.emergencyLinePrefix} {hospitalInfo.phones.emergencyDisplay}
                   </a>
                 </li>
                 <li>
-                  <a href={HOSPITAL_INFO.phones.appointmentsHref} className="num">
-                    OPD Desk: {HOSPITAL_INFO.phones.appointmentsDisplay}
+                  <a href={hospitalInfo.phones.appointmentsHref} className="num">
+                    {t.footer.opdDeskPrefix} {hospitalInfo.phones.appointmentsDisplay}
                   </a>
                 </li>
                 <li>
                   <a
-                    href={buildWhatsAppGeneralUrl()}
+                    href={buildWhatsAppGeneralUrl('', language)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    WhatsApp Inquiry Desk
+                    {t.footer.whatsappDesk}
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${HOSPITAL_INFO.email}`}>
-                    {HOSPITAL_INFO.email}
+                  <a href={`mailto:${hospitalInfo.email}`}>
+                    {hospitalInfo.email}
                   </a>
                 </li>
                 <li>
@@ -147,7 +148,7 @@ export default function Footer({ onNavigate }) {
                     href="#testimonials"
                     onClick={(event) => handleLink(event, { route: '/', href: '#testimonials' })}
                   >
-                    Illustrative Demo Notes
+                    {t.footer.demoNotesLink}
                   </a>
                 </li>
               </ul>
@@ -156,12 +157,8 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <div className="site-footer__bottom">
-          <p>
-            Aarogya Multispeciality Hospital (Fictional Demonstration Brand). Not a real clinical facility or emergency medical service. In a medical emergency, contact local public emergency services.
-          </p>
-          <p className="site-footer__legal">
-            Legal disclaimer: illustrative tariffs, registration placeholders, doctor profiles, and patient statements do not claim regulatory compliance or represent official documents.
-          </p>
+          <p>{t.footer.bottomNotice}</p>
+          <p className="site-footer__legal">{t.footer.legalDisclaimer}</p>
         </div>
       </div>
     </footer>

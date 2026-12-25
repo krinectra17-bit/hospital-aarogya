@@ -52,7 +52,7 @@ export const RATE_LIST_UI = {
     jumpHeading: 'श्रेणियां A से I',
     colService: 'परामर्श / उपचार सेवा',
     colDescription: 'विवरण एवं शामिल जांच',
-    colRate: 'नमुना शुल्क',
+    colRate: 'नमूना शुल्क',
     colStatus: 'दर वर्गीकरण',
     colAction: 'कार्रवाई',
     bookCta: 'अपॉइंटमेंट अनुरोध करें',

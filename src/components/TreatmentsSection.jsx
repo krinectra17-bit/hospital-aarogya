@@ -1,6 +1,8 @@
-import { TREATMENTS_AND_FACILITIES } from '../data/hospitalData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function TreatmentsSection() {
+  const { t, data } = useLanguage();
+
   return (
     <section
       id="treatments"
@@ -9,16 +11,12 @@ export default function TreatmentsSection() {
     >
       <div className="container">
         <div className="split-header split-header--inverse">
-          <h2 id="treatments-heading">
-            Specialised treatments and clinical capabilities
-          </h2>
-          <p className="lead">
-            Integrated medical, surgical, and diagnostic pathways supported by dedicated procedural wings across the demonstration campus.
-          </p>
+          <h2 id="treatments-heading">{t.treatments.title}</h2>
+          <p className="lead">{t.treatments.lead}</p>
         </div>
 
         <div className="treatments-grid">
-          {TREATMENTS_AND_FACILITIES.map((item) => (
+          {data.treatments.map((item) => (
             <article className="treatment-item" key={item.category}>
               <h3>{item.category}</h3>
               <ul className="treatment-item__list">
