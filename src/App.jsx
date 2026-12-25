@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DEPARTMENTS } from './data/hospitalData';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { useSectionReveal } from './hooks/useSectionReveal';
 import EmergencyStrip from './components/EmergencyStrip';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -31,6 +32,7 @@ function getInitialPage() {
 
 function HospitalShell({ activePage, setActivePage }) {
   const { t } = useLanguage();
+  useSectionReveal(activePage);
   const [selectedDepartmentId, setSelectedDepartmentId] = useState(DEPARTMENTS[0].id);
   const [selectedDoctorId, setSelectedDoctorId] = useState('');
   const [modalDoctorId, setModalDoctorId] = useState(null);

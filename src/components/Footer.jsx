@@ -26,12 +26,13 @@ export default function Footer({ onNavigate }) {
               onClick={(event) => handleLink(event, { route: '/', href: '#top' })}
             >
               <span className="brand-mark__emblem" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <rect width="28" height="28" rx="4" fill="currentColor" />
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="6" fill="#0B3E3B" />
+                  <rect x="2.5" y="2.5" width="27" height="27" rx="4" stroke="#C5A46D" strokeWidth="1" strokeOpacity="0.9" />
                   <path
-                    d="M14 6.5V21.5M6.5 14H21.5"
-                    stroke="#0a2e32"
-                    strokeWidth="2.5"
+                    d="M16 8.5V23.5M8.5 16H23.5"
+                    stroke="#FAFAF7"
+                    strokeWidth="2.4"
                     strokeLinecap="round"
                   />
                 </svg>

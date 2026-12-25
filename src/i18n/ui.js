@@ -51,10 +51,11 @@ export const UI_TEXT = {
       callAriaPrefix: 'Emergency call',
     },
     hero: {
+      eyebrow: 'Multispeciality Clinical Excellence · Bengaluru (Demo)',
       title: 'Specialist care built around your recovery.',
-      lead: 'Eight clinical departments, transparent tariffs, and specialist consultations in one campus.',
+      lead: 'Eight clinical departments, transparent tariffs, and specialist consultations in one calm campus.',
       bookCta: 'Book an appointment',
-      exploreCta: 'Explore departments',
+      exploreCta: 'Hospital info & departments',
       deskLabel: '24/7 Emergency & Appointment Desk (Demo)',
       imgAlt:
         'Sunlit main atrium and specialist reception hall at Aarogya Multispeciality Hospital',
@@ -349,10 +350,11 @@ export const UI_TEXT = {
       callAriaPrefix: 'आपत्कालीन क्रमांकावर कॉल करा',
     },
     hero: {
+      eyebrow: 'बहुविशेष वैद्यकीय उत्कृष्टता · बेंगळुरू (डेमो)',
       title: 'तुमच्या जलद बरे होण्यासाठी समर्पित तज्ज्ञ उपचार.',
-      lead: 'आठ वैद्यकीय विभाग, पारदर्शक नमुना दर आणि अनुभवी तज्ज्ञांचे मार्गदर्शन एकाच संकुलात.',
+      lead: 'आठ वैद्यकीय विभाग, पारदर्शक नमुना दर आणि अनुभवी तज्ज्ञांचे मार्गदर्शन एकाच शांत संकुलात.',
       bookCta: 'अपॉइंटमेंट बुक करा',
-      exploreCta: 'विभाग पहा',
+      exploreCta: 'रुग्णालय माहिती व विभाग',
       deskLabel: '२४×७ आपत्कालीन व अपॉइंटमेंट डेस्क (डेमो)',
       imgAlt:
         'आरोग्य मल्टीस्पेशालिटी हॉस्पिटलचा मुख्य प्रकाशमय स्वागत कक्ष आणि बाह्यरुग्ण नोंदणी दालन',
@@ -647,10 +649,11 @@ export const UI_TEXT = {
       callAriaPrefix: 'आपातकालीन नंबर पर कॉल करें',
     },
     hero: {
+      eyebrow: 'बहु-विशेषज्ञ चिकित्सा उत्कृष्टता · बेंगलुरु (डेमो)',
       title: 'आपके शीघ्र स्वास्थ्य लाभ के लिए समर्पित विशेषज्ञ देखभाल।',
-      lead: 'आठ चिकित्सा विभाग, पारदर्शी शुल्क और अनुभवी विशेषज्ञों का परामर्श एक ही परिसर में।',
+      lead: 'आठ चिकित्सा विभाग, पारदर्शी शुल्क और अनुभवी विशेषज्ञों का परामर्श एक शांत परिसर में।',
       bookCta: 'अपॉइंटमेंट बुक करें',
-      exploreCta: 'विभाग देखें',
+      exploreCta: 'अस्पताल जानकारी एवं विभाग',
       deskLabel: '24×7 आपातकालीन एवं अपॉइंटमेंट डेस्क (डेमो)',
       imgAlt:
         'आरोग्य मल्टीस्पेशलिटी हॉस्पिटल का मुख्य प्रकाशमय एट्रियम और विशेषज्ञ रिसेप्शन हॉल',

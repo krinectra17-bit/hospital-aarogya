@@ -190,19 +190,23 @@ td.num {
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: var(--shadow-subtle);
   transition: background-color var(--dur-short) var(--ease-out),
     border-color var(--dur-short) var(--ease-out),
     color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-out);
 }
 
 .btn:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-panel);
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0);
 }
 
 .btn:focus-visible {
@@ -215,28 +219,32 @@ td.num {
   opacity: 0.55;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .btn--quiet {
-  background-color: var(--color-paper);
+  background-color: var(--color-paper-pure);
   color: var(--color-ink);
   border-color: var(--color-rule);
 }
 
 .btn--quiet:hover {
   background-color: var(--color-paper-2);
-  border-color: var(--color-ink-2);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .btn--ice {
   background-color: var(--color-paper-2);
   color: var(--color-accent-soft-ink);
   border-color: var(--color-paper-3);
+  box-shadow: none;
 }
 
 .btn--ice:hover {
   background-color: var(--color-paper-3);
   border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .btn--whatsapp {

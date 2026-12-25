@@ -1,9 +1,4 @@
-/* Hallmark · shape: clinical directory & booking portal · genre: modern-minimal · theme: custom · job: book · idea: "An international multispeciality hospital built around clinical clarity, transparent tariffs, and direct specialist scheduling." · vibe: "deep teal calm international clinical clarity"
- * paper: oklch(100% 0 0) · accent: oklch(35% 0.078 194) · display: Newsreader · body: Albert Sans · hero: Stage clinical atrium beside quick booking trigger · nav: single-line clinical masthead with emergency line and booking action · footer: institutional mast with directory columns and demo disclosure · imagery: bespoke architectural and clinical photography · signature: interactive department directory paired with dynamic doctor-linked appointment scheduler
- * axes: light/roman-serif/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, checked that card containers climb the surface ladder (ice blue wells and hairline rows) rather than wrapping every section in repetitive bordered boxes */
-/* Hallmark · answered F4 · primary filled action reserved for appointment submission and hero CTA while WhatsApp inquiry carries a distinct semantic green action · keeps clear visual hierarchy across thirteen clinical sections */
-/* Hallmark · answered F15 · all below-hero multi-column section grids share the consistent 32px column gap token --gap-columns · maintains uniform vertical grid alignment */
+/* Design System Tokens: Deep Teal · Dark Forest · Warm White · Soft Mint · Champagne Gold · Charcoal */
 
 :root {
   color-scheme: light;
@@ -28,27 +23,28 @@
   --text-xl: 1.5rem;
   --text-2xl: 1.875rem;
   --text-3xl: 2.375rem;
-  --text-display-s: clamp(1.75rem, 4.5vw + 0.45rem, 3.25rem);
-  --text-display: clamp(1.95rem, 5.5vw + 0.5rem, 4.25rem);
-  --text-section: clamp(1.5rem, 4vw + 0.55rem, 2.875rem);
-  --text-title: clamp(1.125rem, 0.7vw + 0.9rem, 1.5rem);
-  --text-lead: clamp(1rem, 0.45vw + 0.9rem, 1.25rem);
+  --text-display-s: clamp(1.85rem, 4.4vw + 0.45rem, 3.25rem);
+  --text-display: clamp(2.1rem, 4.8vw + 0.65rem, 4.2rem);
+  --text-section: clamp(1.6rem, 3.6vw + 0.55rem, 2.85rem);
+  --text-title: clamp(1.125rem, 0.7vw + 0.9rem, 1.45rem);
+  --text-lead: clamp(1rem, 0.42vw + 0.9rem, 1.225rem);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-med: 420ms;
+  --dur-long: 650ms;
 
   /* Layout grid (Mobile-first defaults: 320px+) */
   --container: 1380px;
   --gutter: 16px;
   --gap-columns: 16px;
-  --section-gap-s: 28px;
-  --section-gap: 36px;
-  --section-gap-l: 48px;
+  --section-gap-s: 32px;
+  --section-gap: 44px;
+  --section-gap-l: 56px;
 
   /* Z-index layers */
   --z-base: 1;
@@ -60,54 +56,64 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  /* Palette: Pure White, Soft Ice Blue, Subtle Neutral Grey, Deep Teal */
-  --color-paper: oklch(100% 0 0);
-  --color-paper-2: oklch(96.6% 0.013 214);
-  --color-paper-3: oklch(93.2% 0.022 212);
-  --color-grey-surface: oklch(97.2% 0.003 215);
-  --color-ink: oklch(21% 0.036 196);
-  --color-ink-2: oklch(33% 0.024 198);
-  --color-muted: oklch(46% 0.014 210);
-  --color-rule: oklch(88.8% 0.010 212);
-  --color-rule-2: oklch(93.8% 0.007 212);
+  /* Palette */
+  --color-paper: #FAFAF7;
+  --color-paper-pure: #FFFFFF;
+  --color-paper-2: #EAF4F1;
+  --color-paper-3: #DCEBE6;
+  --color-grey-surface: #F3F6F4;
 
-  /* Deep Teal Brand & Clinical Signals */
-  --color-accent: oklch(35% 0.078 194);
-  --color-accent-hover: oklch(28% 0.072 195);
-  --color-accent-ink: oklch(99.2% 0.004 210);
-  --color-accent-soft: oklch(94.2% 0.022 208);
-  --color-accent-soft-ink: oklch(24% 0.055 195);
-  --color-deep-band: oklch(23% 0.054 196);
-  --color-deep-surface: oklch(28% 0.056 195);
-  --color-deep-ink: oklch(98.5% 0.005 210);
-  --color-deep-muted: oklch(84% 0.016 210);
-  --color-deep-rule: oklch(36% 0.048 196);
-  --color-focus: oklch(42% 0.115 194);
+  /* Ink Hierarchy */
+  --color-ink: #263634;
+  --color-ink-2: #3A4D4A;
+  --color-muted: #566966;
+  --color-rule: #D6E2DF;
+  --color-rule-2: #E6EEEC;
+
+  /* Deep Teal & Dark Forest Brand Architecture */
+  --color-accent: #064E49;
+  --color-accent-hover: #043B37;
+  --color-accent-ink: #FAFAF7;
+  --color-accent-soft: #EAF4F1;
+  --color-accent-soft-ink: #062F2D;
+  --color-deep-band: #062F2D;
+  --color-deep-surface: #0B3E3B;
+  --color-deep-ink: #FAFAF7;
+  --color-deep-muted: #C6DCD8;
+  --color-deep-rule: #18514D;
+  --color-focus: #064E49;
+
+  /* Champagne Gold Disciplined Accents */
+  --color-gold: #C5A46D;
+  --color-gold-ink: #7A5F31;
+  --color-gold-soft: rgba(197, 164, 109, 0.14);
+  --color-gold-line: rgba(197, 164, 109, 0.42);
 
   /* Semantic Status Colors */
-  --color-error: oklch(47% 0.175 24);
-  --color-error-soft: oklch(95.5% 0.022 24);
-  --color-success: oklch(39% 0.105 162);
-  --color-success-soft: oklch(94.5% 0.025 162);
-  --color-whatsapp: oklch(41% 0.115 154);
-  --color-whatsapp-hover: oklch(34% 0.105 154);
+  --color-error: #9B2C2C;
+  --color-error-soft: #FDF2F2;
+  --color-success: #064E49;
+  --color-success-soft: #EAF4F1;
+  --color-whatsapp: #0E6B47;
+  --color-whatsapp-hover: #0A5337;
 
   /* Typography */
   --font-display: "Newsreader", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
-  --font-body: "Albert Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --display-weight: 500;
   --tracking-display: -0.025em;
 
-  /* Architectural Geometry */
+  /* Architectural Geometry & Depth */
   --radius-sm: 4px;
-  --radius-card: 6px;
-  --radius-input: 4px;
+  --radius-card: 8px;
+  --radius-input: 5px;
   --radius-pill: 999px;
   --rule-hair: 1px;
-  --shadow-subtle: 0 1px 2px oklch(21% 0.036 196 / 0.05);
-  --shadow-panel: 0 12px 32px oklch(21% 0.036 196 / 0.08);
-  --nav-height: 58px;
+  --shadow-subtle: 0 1px 2px rgba(6, 47, 45, 0.04), 0 4px 12px rgba(6, 47, 45, 0.03);
+  --shadow-panel: 0 14px 36px -6px rgba(6, 47, 45, 0.10), 0 2px 8px rgba(6, 47, 45, 0.04);
+  --shadow-card-hover: 0 16px 38px -10px rgba(6, 47, 45, 0.11), 0 2px 8px rgba(6, 47, 45, 0.04);
+  --nav-height: 60px;
 }
 
 @media (min-width: 40rem) {
@@ -115,9 +121,9 @@
     --gutter: 24px;
     --gap-columns: 24px;
     --section-gap-s: 48px;
-    --section-gap: 64px;
-    --section-gap-l: 80px;
-    --nav-height: 76px;
+    --section-gap: 68px;
+    --section-gap-l: 88px;
+    --nav-height: 78px;
   }
 }
 
@@ -126,7 +132,7 @@
     --gutter: 48px;
     --gap-columns: 32px;
     --section-gap-s: 64px;
-    --section-gap: 88px;
-    --section-gap-l: 112px;
+    --section-gap: 92px;
+    --section-gap-l: 116px;
   }
 }
